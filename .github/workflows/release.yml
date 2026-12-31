@@ -20,7 +20,14 @@ jobs:
       - name: GitHub release
         run: |
           awk -v v="## ${GITHUB_REF_NAME#v}" '$0==v{p=1;next} /^## /{p=0} p' CHANGELOG.md > notes.md
-          gh release create "$GITHUB_REF_NAME" ogee3d-*.tgz --title "Ogee ${GITHUB_REF_NAME#v}" --notes-file notes.md
+          TITLE="Ogee ${GITHUB_REF_NAME#v}"
+          # the release already exists when the tag was made on GitHub's release page: fill it in
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release edit "$GITHUB_REF_NAME" --title "$TITLE" --notes-file notes.md
+            gh release upload "$GITHUB_REF_NAME" ogee3d-*.tgz --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" ogee3d-*.tgz --title "$TITLE" --notes-file notes.md
+          fi
       - name: npm
         if: env.NPM_TOKEN != ''
         run: npm publish --provenance --access public
