@@ -259,6 +259,30 @@ const shot = async g => (await g.screenshot()).toString('base64'),
   T('  stop() aborts scene.signal', !r[2] && r[4], r)
   await g.close()
 }
+{
+  const g = await page()
+  const src =
+    'var x 0\ncam 0 1 9 at 0 0 0\nbox 1 #e43 bev .1 n 6000 pos rnd(8,5,8) rot 0 30+x+i 0\npln 20 #ddd pos 0 -3 0'
+  await start(g, src, { backend: 'cpu', cores: 3, dpr: 2, minScale: 0.45 })
+  await g.evaluate(() => {
+    S.on = t => S.set('x', t * 20)
+  })
+  await wait(g, 3000)
+  const moving = await g.evaluate(() => [S.cores, S.stats.scale])
+  await g.evaluate(() => {
+    S.on = null
+  })
+  await wait(g, 2500)
+  const a = await g.evaluate(() => [S.stats.frames, S.stats.scale])
+  await wait(g, 2000)
+  const z = await g.evaluate(() => [S.stats.frames, S.stats.scale])
+  T(
+    'several cores: sharpens once after motion, then sleeps',
+    moving[0] === 3 && moving[1] < 1 && z[0] === a[0] && z[1] === 1,
+    [moving, a, z],
+  )
+  await g.close()
+}
 await b.close()
 srv.close()
 console.log(bad ? bad + ' failed' : 'all passed')

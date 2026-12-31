@@ -596,6 +596,7 @@ export async function ogee(cv, src, o = {}) {
     cnt = 0,
     still = 0,
     low = 0,
+    late = 0, // several cores report a frame one step later: ignore the report of the sharpened one
     moving = dyn
   const RM = o.reduced ?? globalThis.matchMedia?.('(prefers-reduced-motion:reduce)').matches
   if (RM && !o.t) S.t = o.still ?? 1
@@ -616,7 +617,7 @@ export async function ogee(cv, src, o = {}) {
       if (!RM && S.speed) S.t += dt * S.speed
       S.on?.(S.t, dt)
       ease(dt)
-      const c = S.draw()
+      let c = S.draw()
       if (c < 0) {
         if (P?.busy) {
           P.want = 1
@@ -624,6 +625,7 @@ export async function ogee(cv, src, o = {}) {
         } else next()
         return
       }
+      if (c && late) c = late = 0
       if (c) {
         const cost = G ? Math.max(c, gap > iv * 1.35 ? gap * 0.7 : 0) : c
         ema = cnt++ ? ema * 0.8 + cost * 0.2 : cost
@@ -654,9 +656,12 @@ export async function ogee(cv, src, o = {}) {
       } else if (++still === 12 && sc < 1) {
         low = sc
         sc = 1
-        S.force = 1
-        S.draw()
-        S.force = 0
+        if (P) late = 1
+        else {
+          S.force = 1
+          S.draw()
+          S.force = 0
+        }
       }
       if ((moving && S.speed && !RM) || S.on || still < 14) next()
       else {

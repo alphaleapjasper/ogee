@@ -473,6 +473,11 @@ static void evalnode(Node *nd, u32 first) {
           w.r1 = PM(P->r1);
           w.r2 = PM(P->r2);
         }
+        // An overflow, or a size beyond 1e18, must not reach the rasteriser: such an instance is not drawn.
+        // Compared as integers, because -ffast-math assumes that NaN does not exist
+        V top = SI(0x5d800000), abs_ = SI(0x7fffffff);
+#define HUGE_(v) ((V)wasm_i32x4_gt(wasm_v128_and(v, abs_), top))
+        if (any(vor(vor(HUGE_(w.r0), HUGE_(w.r1)), vor(HUGE_(w.r2), HUGE_(w.c))))) w.r0 = w.r1 = w.r2 = w.c = S(0);
         Inst *O = inst + q;
         V df = vor(vor(vxor(w.r0, O->r0), vxor(w.r1, O->r1)), vor(vxor(w.r2, O->r2), vxor(w.c, O->c)));
         if (first || any(df)) {

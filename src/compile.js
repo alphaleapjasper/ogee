@@ -499,7 +499,8 @@ class W {
     return this
   }
   num(v) {
-    if (!isFinite(v)) throw new E('nan', 'expression evaluates to a non-finite number')
+    if (!isFinite(Math.fround(v)))
+      throw new E('nan', 'a number on this line is infinite or too large', 'keep every value below 1e38')
     const m = Math.round(v * 1000)
     if (Math.abs(m) < 2 ** 26 && Math.abs(m / 1000 - v) <= Math.abs(v) * 2e-4)
       this.big((((m << 1) ^ (m >> 31)) >>> 0) * 2)

@@ -46,6 +46,9 @@ const run = b => {
   }
   return 1
 }
+// files that once reached memory they should not have
+for (const f of readdirSync(new URL('corpus/', import.meta.url)))
+  run(new Uint8Array(readFileSync(new URL('corpus/' + f, import.meta.url))))
 for (const b of bins) run(b) // undamaged scenes and one of each shape must simply work
 // the compiler allows blobs up to resolution 96. A file that asks for 400 once kept the kernel busy for 11 s: it must get the mesh of 96
 {

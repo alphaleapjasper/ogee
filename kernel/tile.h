@@ -31,6 +31,7 @@ static void emit(V a, V b, V c, u32 vi, u32 ti) {
   if (x0f > x1f || y0f > y1f || x1f < 0 || y1f < 0 || x0f >= Wd || y0f >= Ht) return;
   u32 x0 = x0f < 0 ? 0 : (u32)x0f / TS, y0 = y0f < 0 ? 0 : (u32)y0f / TS, x1 = x1f >= Wd ? TW - 1 : (u32)x1f / TS,
       y1 = y1f >= Ht ? TH - 1 : (u32)y1f / TS;
+  if (x1 >= TW || y1 >= TH) return; // whatever the floats held, never index outside the tile tables
   u32 id = 0;
   f32 bg = (x1 - x0) * (y1 - y0) > 0;
   f32 X[3] = {L0(a, 0), L0(b, 0), L0(c, 0)}, Y[3] = {L0(a, 1), L0(b, 1), L0(c, 1)};
@@ -74,7 +75,7 @@ static void geometry(void) { // all visible instances -> triangles -> tile bins,
   u32 *vis = AL(u32, ninst + 1), *tmp = AL(u32, ninst + 1), *vl = AL(u32, ninst + 1);
   f32 *vw = AL(f32, ninst + 1);
   u32 n = 0;
-  u32 mt = 0;
+  unsigned long long mt = 0;
   for (u32 k = 0; k < nnode; k++) {
     Node *d = node + k;
     if (!d->geo || d->fl & F_HID) continue;
@@ -102,6 +103,14 @@ static void geometry(void) { // all visible instances -> triangles -> tile bins,
       vw[n] = w;
       n++;
       mt += g->l[l].ni / 3;
+    }
+  }
+  // more than 4 million triangles cannot help a picture: use coarser shapes, all by one level at a time
+  for (u32 s = 0; s < 3 && mt > 4000000; s++) {
+    mt = 0;
+    for (u32 i = 0; i < n; i++) {
+      if ((vl[i] & 15) < 3) vl[i]++;
+      mt += geo[node[own[vis[i]]].geo - 1].l[vl[i] & 15].ni / 3;
     }
   }
   // radix sort by 16-bit log depth
@@ -136,7 +145,8 @@ static void geometry(void) { // all visible instances -> triangles -> tile bins,
     ky = k2;
     k2 = t;
   }
-  ctri = mt + mt / 8 + 4096;
+  // if even the coarsest shapes are too many, the farthest are dropped; without a cap the size overflows 32 bits
+  ctri = mt < 4000000 ? mt + mt / 8 + 4096 : 4194304;
   tris = AL(Tri, ctri);
   ntri = 0;
   hd = AL(Bin *, TW * TH);
@@ -972,6 +982,9 @@ EX(tick) u32 tick(f32 t) { // advance motion; returns 1 if anything visible may 
       g[i] = L0(o[0], 0);
     } else
       g[i] = gch[i].k;
+    u32 b; // infinite, NaN or beyond 1e18: use 0, as for instances
+    __builtin_memcpy(&b, g + i, 4);
+    if ((b & 0x7fffffff) > 0x5d800000) g[i] = 0;
   }
   u32 r = S_need;
   if (!geq(0, g_N)) {

@@ -162,6 +162,24 @@ for (const e of [
     d = Math.max(...b.flatMap(v => v.map((q, i) => Math.abs(q - b[0][i]))))
   T('detail levels agree: ' + e, d < 0.09, b)
 }
+// an instance whose maths goes wrong is not drawn, and does not harm the others
+{
+  const shot = src => {
+    const s = open(compile(src).bin, 160, 100)
+    s.frame(0)
+    return Buffer.from(s.pixels())
+  }
+  const scene = 'cam 0 1 6 at 0 0 0\nsph .5 #e43\npln 9 pos 0 -1 0\n'
+  const good = shot(scene + 'box 1 #28f n 3 pos i*2-2 0 0 scl if(abs(i-1)-.5,1,0)')
+  T(
+    'an infinite size hides that instance only',
+    good.equals(shot(scene + 'box 1 #28f n 3 pos i*2-2 0 0 scl if(abs(i-1)-.5,1,exp(80+i)*exp(80+i))')),
+  )
+  T(
+    'a constant beyond the number range is an error',
+    compile('sph 1 pos exp(200)*exp(200) 0 0').errs[0]?.code === 'nan',
+  )
+}
 // 2. diagnostics: every error carries line, code, message; common slips carry a fix
 for (const [s, c, f] of [
   ['shp 1', 'stmt', 'sph'],

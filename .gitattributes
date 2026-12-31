@@ -6,3 +6,4 @@ bench/scenes/suzanne.json linguist-vendored
 bench/** linguist-documentation
 *.wasm binary
 *.webp binary
+*.ogb binary

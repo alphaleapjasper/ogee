@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- **Battery:** with several cores and reduced resolution, a scene that stopped moving kept switching between sharp and blurry instead of sleeping. It now sharpens once and sleeps.
+- An instance whose position or size is infinite or not a number, for example after an overflow, is skipped, and a camera or light value like that counts as 0. Either could read outside the kernel's memory.
+- Scenes with tens of thousands of detailed shapes no longer reserve too little memory for triangles. Beyond 4 million triangles they switch to coarser detail.
 - Shadows of shapes far larger than the scene are drawn up to 5 times faster. Found by the fuzzer in CI.
 
 ## 0.2.0
