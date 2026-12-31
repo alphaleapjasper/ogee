@@ -31,11 +31,14 @@ let n = 0,
   worst = 0,
   errs = 0
 const T0 = performance.now()
+let objects = 0 // in the scene that ran last
 const run = b => {
+  objects = 0
   const x = new WebAssembly.Instance(mod, {}).exports,
     p = x.alloc(b.length + 16)
   new Uint8Array(x.memory.buffer).set(b, p)
   if (x.load(p, b.length) < 0) return 0
+  objects = x.info(5)
   x.size(96, 64)
   for (const t of [0, 0.5]) {
     x.tick(t)
@@ -44,6 +47,27 @@ const run = b => {
   return 1
 }
 for (const b of bins) run(b) // undamaged scenes and one of each shape must simply work
+// the compiler allows blobs up to resolution 96. A file that asks for 400 once kept the kernel busy for 11 s: it must get the mesh of 96
+{
+  const varint = v => (v > 127 ? [(v & 127) | 128, ...varint(Math.floor(v / 128))] : [v])
+  const blob = r => [...compile(`blob res ${r}\n+ sph 1\n+ sph .5 at 1 0 0`).bin]
+  const file = blob(48)
+  const at = file.findIndex((v, i) => v !== blob(49)[i])
+  const size = varint(48 * 4000)
+  if (size.some((v, i) => file[at + i] !== v)) throw Error('the binary layout changed: update this test')
+  const vertices = b => {
+    const x = new WebAssembly.Instance(mod, {}).exports,
+      p = x.alloc(b.length + 16)
+    new Uint8Array(x.memory.buffer).set(b, p)
+    return x.load(p, b.length) < 0 ? -1 : new Uint32Array(x.memory.buffer, x.info(3), 5)[3]
+  }
+  const most = vertices(blob(96))
+  const got = vertices([...file.slice(0, at), ...varint(400 * 4000), ...file.slice(at + size.length)])
+  if (most < 1000 || got !== most) {
+    console.log(`FAIL: blob resolution is not capped (${got} vertices, expected ${most})`)
+    process.exit(1)
+  }
+}
 while (performance.now() - T0 < SEC * 700) {
   const b = bins[R(bins.length)].slice()
   let c = b
@@ -76,9 +100,11 @@ while (performance.now() - T0 < SEC * 700) {
   }
   const d = performance.now() - t
   if (d > worst) worst = d
-  if (d > 3000) {
+  // A damaged file can still be a valid, huge scene, which may take its time. What it must not do is hang on little:
+  // 3 s for any file, plus 0.3 ms for every object it really contains
+  if (d > 3000 + objects * 0.3) {
     slow++
-    console.log('slow', d.toFixed(0), 'ms', Buffer.from(c).toString('base64'))
+    console.log('slow', d.toFixed(0), 'ms', objects, 'objects', Buffer.from(c).toString('base64'))
   }
   n++
 }
@@ -129,6 +155,6 @@ if (process.env.OGEE_WASM && trapped) {
 }
 if (bugs) process.exit(1)
 if (slow) {
-  console.log('FAIL: a corrupted file took more than 3 s')
+  console.log('FAIL: a corrupted file took far longer than its size explains')
   process.exit(1)
 }
