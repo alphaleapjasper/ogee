@@ -8,8 +8,37 @@ const o = 'web/out'
 mkdirSync(o, { recursive: true })
 const S = f => rd(f, 'utf8').replace(/ ao 0$/m, '')
 cp('web/index.html', o + '/index.html')
+cp('web/lab.html', o + '/lab.html')
 cp('dist/ogee.js', o + '/ogee.js')
 cp('dist/compile.js', o + '/compile.js')
+cp('dist/ogee.wasm', o + '/ogee.wasm')
+// the main page: the valley, its scripts and what they weigh
+mkdirSync(o + '/world', { recursive: true })
+for (const f of ['world.og', 'page.css']) cp('web/world/' + f, `${o}/world/${f}`)
+buildSync({
+  entryPoints: ['web/world/main.js'],
+  outfile: o + '/world/main.js',
+  bundle: true,
+  minify: true,
+  format: 'esm',
+  target: 'es2022',
+  logLevel: 'error',
+  external: ['../ogee.js', '../compile.js', '../sizes.js'],
+})
+{
+  const gz = (...f) => Math.round(f.reduce((n, p) => n + gzipSync(rd(p), { level: 9 }).length, 0) / 1000),
+    w = o + '/world/'
+  wr(
+    o + '/sizes.js',
+    `export const sizes=${JSON.stringify({
+      scene: Math.round(rd(w + 'world.og').length / 1000),
+      scenegz: gz(w + 'world.og'),
+      engine: gz(o + '/ogee.js', o + '/ogee.wasm'),
+      compiler: gz(o + '/compile.js'),
+      page: gz(w + 'main.js'),
+    })}\n`,
+  )
+}
 wr(
   o + '/wasm.js',
   `// dist/ogee.wasm, gzip + base64\nexport const WASM='${gzipSync(rd('dist/ogee.wasm'), { level: 9 }).toString('base64')}'\n`,

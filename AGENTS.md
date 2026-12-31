@@ -8,9 +8,10 @@ kernel/shade.h  lighting for 4 fragments per call. Its GLSL twin is in src/gl.js
 kernel/tile.h   binning, 4x MSAA raster, error-bounded shading, dirty tiles, picking, GPU batches
 src/compile.js  text -> binary. src/ogee.js client runtime + power governor. src/gl.js WebGL2 backend
 src/tools.js    check/probe/shot/html used by bin/ogee.js and src/mcp.js
+web/            the site: index.html and world/ are the valley, lab.html the workshop. `node web/build.mjs` writes web/out
 
 Build: `sh build.sh` (clang with wasm32 target, wasm-ld; wasm-opt if present), then `node dist.mjs` (esbuild from bench/).
-Test: `npm test` (core + fuzz, no dependencies), `npm run test:browser` (GPU parity, worker mode, failure modes; Playwright). All must pass.
+Test: `npm test` (core + site + fuzz, no dependencies), `npm run test:browser` (GPU parity, worker mode, failure modes; Playwright). All must pass.
 `node test/fuzz.mjs SECONDS SEED` corrupts scenes and source at random: it must never hang, throw or let the compiler accept what the kernel rejects.
 After any kernel change also run `sh test/checked.sh`: the same on a build that traps on out-of-bounds access.
 

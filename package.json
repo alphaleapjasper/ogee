@@ -19,7 +19,7 @@
   "files": ["dist", "src", "bin", "types", "kernel", "examples/*.og", "examples/showcase/*.og", "examples/showcase/*.js", "examples/showcase/README.md", "build.sh", "SPEC.md", "AGENTS.md", "README.md", "CHANGELOG.md", "LICENSE"],
   "scripts": {
     "build": "sh build.sh && node dist.mjs",
-    "test": "node test/core.mjs && node test/fuzz.mjs 15",
+    "test": "node test/core.mjs && node test/site.mjs && node test/fuzz.mjs 15",
     "test:browser": "node test/parity.mjs && node test/worker.mjs && node test/robust.mjs",
     "bench": "node bench/build.mjs && node bench/speed.mjs",
     "bench:showcase": "node bench/originals.mjs && node bench/ogb.mjs && node bench/showcase.mjs r=3"
