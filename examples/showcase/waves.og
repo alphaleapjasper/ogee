@@ -1,0 +1,10 @@
+// 2,500 spheres, one line of motion
+cam 13*sin(t*.12+mx*.6) 6.5+my*2.5 13*cos(t*.12+mx*.6) at 0 -.4 0 fov 44
+bg #0b1030 #1b0f3f
+sky #7f8cff #3a1d6e #090716 i 1.1
+sun -3 6 2 i 1.6 sh 0
+disc 6 3 -4 size 30 col #ff5d8f i 5
+disc -6 4 4 size 30 col #39c5ff i 4
+fog #160f3a .035
+let h .8*sin(.42*(mod(i,50)-24.5)+t*1.6)+.8*sin(.36*(floor(i/50)-24.5)+t*1.25)
+sph .26 #fff n 2500 pos grid(50,1,50,.62)+vec(0,h,0) scl .55+.32*(h+1.6)/1.6 col mix(#5b2be0,mix(#ff3d81,#ffd166,smooth(.5,1,(h+1.6)/3.2)),smooth(0,.6,(h+1.6)/3.2)) nosh

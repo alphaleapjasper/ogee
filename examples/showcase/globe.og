@@ -1,0 +1,22 @@
+// 3,762 land dots, live arcs, no textures. globe.js places the dots once and the arcs when data changes
+cam 0 .25 3.5 at 0 0 0 fov 42
+bg #0a0f2c #050716
+sky #a7b8ff #5b62e8 #150f3d i 1.1
+sun -3 3 3 i 2.2 sh 0
+disc -4 2 -3 size 40 col #6fa8ff i 9
+disc 4 -1 -2 size 26 col #b04dff i 6
+mat sea #1b2470 r .34
+mat dot #c9d4ff r .5 e .25
+mat arc #ff7ad9 e 1.1
+mat head #ffffff e 3
+mat ping #ffd166 e 2.2
+sph .008 head n 260 nosh pos ball(9) scl .6+2.2*rand(i)
+w: grp rot 12+my*-14 t*5+mx*40 8
+sph 1 sea in w
+land: cyl .0128 .012 dot in w n 3762 nosh host
+links: tor 1 .0026 arc in w n 22 nosh host
+// comets run round each full ring; half of the trip is inside the globe, which hides them
+c: grp in links rot 0 t*(46+20*rand(p,3))+rand(p,4)*360 0
+sph .013 head in c n 16 nosh pos vec(cos(i*.02),0,sin(i*.02)) scl 1-i/17
+hubs: cyl .017 .02 ping in w n 24 nosh host
+tor .03 .0035 ping in hubs nosh scl vec(.2+fract(t*.6+rand(p)),1,.2+fract(t*.6+rand(p)))*1.6 a 1-fract(t*.6+rand(p))

@@ -1,0 +1,20 @@
+// perfume bottle on a plinth, slow turntable
+cam 0 1.5 6.2 at 0 1.05 0 fov 32
+bg #f6d9cf #e79f8a
+sky #fff #ffd9c8 #b06a50 i .9
+sun 4 6 3 i 2.2 soft 2
+disc -3 2 3 size 22 i 5
+disc 4 1 1 size 14 col #ffe0d0 i 4
+mat stone #f3c9b8 r .85
+mat glass #c8442c r .08
+mat gold #ffcf87 m 1 r .16
+mat cream #fff3ea r .6
+cyl 1.5 .3 stone bev .04 pos 0 .15 0
+cyl 1.1 .22 cream bev .04 pos 0 .41 0
+b: grp pos 0 .52 0 rot 0 t*24 0
+lathe 0,0 .56,0 .62,.08 .62,.9 .5,1.1 .2,1.18 .2,1.26 0,1.26 bev .05 glass in b
+cyl .24 .09 gold bev .02 pos 0 1.3 0 in b
+box .34 .4 .34 gold bev .05 pos 0 1.55 0 in b
+tor .63 .018 gold pos 0 .5 0 in b
+sph .13 gold n 7 pos ring(1.28)+vec(0,.45+.05*sin(t*2+i),0)
+pln 40 stone

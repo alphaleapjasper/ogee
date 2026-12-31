@@ -1,0 +1,15 @@
+// 2,000 shapes, touch one. The page sets hit from s.pick()
+var hit -1
+let on step(.5,1-abs(i-hit))
+let x (rand(i,11)-.5)*44
+let y (rand(i,12)-.5)*44
+let z (rand(i,13)-.5)*44
+let near smooth(8,10,sqrt(x*x+y*y+z*z))   // keep the space around the camera clear
+let r rand(i,2)
+cam 5*sin(t*.1) 5*sin(t*.1) 5*cos(t*.1) at 0 0 0 fov 62
+bg #fff3ea #ffd9c7
+sky #ffffff #ffe9dc #c98f9b
+sun 2 5 3 i 2.6 sh 0
+fog #ffe3d6 .032
+mat m #fff r .3
+box 1 1 1 m bev .14 n 2000 nosh pos vec(x,y,z) rot rand(i,4)*360+t*9 rand(i,5)*360 rand(i,6)*360 scl vec(.6+rand(i,7),.6+rand(i,8),.6+rand(i,9))*near*(1+on*.4) col if(on-.5,#ffffff,if(r-.86,#3c1642,if(r-.6,#087e8b,if(r-.32,#ffb400,#ff5a5f))))

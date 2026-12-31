@@ -1,0 +1,6 @@
+cam 0 0 18 at 0 0 0 fov 60
+sky #fff #888 ao 0
+sun 1 2 3 sh 0
+bg #fff
+mat c #f52 r .6
+mesh "suzanne.json" c n 1000 pos rnd(40,40,40) rot rand(i)*360 rand(i,1)*360+t*20 rand(i,2)*360 scl rand(i,3) col hsl(rand(i,4),.7,.6)

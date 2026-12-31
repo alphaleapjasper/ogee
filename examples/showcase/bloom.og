@@ -1,0 +1,17 @@
+// one petal, 420 copies, the golden angle
+let u i/n
+let open .5+.5*sin(t*.8-u*2.4)
+let lift (1-u)*66-12*open+6
+cam 2.2*sin(t*.2)+mx*2 5.6+my 4.6 at 0 .1 0 fov 40
+bg #2b0a3d #12041f
+sky #ffd9d2 #9a4fb0 #1c0830 i .6
+sun -3 6 3 i 3.1 soft 2
+disc 4 2 -3 size 30 col #7ad7ff i .9
+mat petal #fff r .55
+mat core #ffd23f r .5
+mat floor #2a0c3e r .5
+pln 60 floor pos 0 -1 0
+f: grp rot 0 t*6 0
+stem: grp n 420 in f rot -lift i*137.508 0 pos (.16+2.2*pow(u,.7))*vec(sin(i*2.39996),0,cos(i*2.39996))+vec(0,1.05*(1-u)*(1-u)-.35*u,0)
+sph 1 petal in stem pos 0 0 .12+.12*(p/420) scl vec(.11+.2*sqrt(p/420),.03,.24+.4*(p/420)) col mix(mix(#ffe27a,#ff5fa2,smooth(0,.42,p/420)),#7b3ff2,smooth(.4,1,p/420))
+sph .055 core n 60 in f pos disc(.3)+vec(0,1.12,0)

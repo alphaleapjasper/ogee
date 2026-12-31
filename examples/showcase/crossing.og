@@ -1,0 +1,58 @@
+// an endless road-crossing game. crossing.js recycles 34 rows of host nodes as you move forward
+var cx 0
+var cz 0
+cam cx+3.6 10.2 cz+7.6 at cx-.3 0 cz-2.3 fov 32
+bg #8fd4ff #d8f3ff
+sky #eef8ff #d4f0c8 #6f9a58
+sun 4 7 3 i 2.7
+mat grass #9ede5a r .95
+mat road #565d73 r .9
+mat water #48b9f5 r .15
+mat rail #8a7f79 r .95
+mat white #ffffff r .5
+mat wood #a9683c r .9
+mat leaf #58b947 r .85
+mat dark #2b2f3a r .6
+mat glass #bfe6ff r .15
+mat gold #ffc52e m .9 r .25
+mat steel #c9ced9 r .35
+mat orange #ff8a1f r .5
+mat red #ee3b3b r .5
+gr: box 30 .5 1 grass n 34 host
+rd: box 30 .42 1 road n 34 host
+box .7 .012 .07 white n 12 in rd nosh pos (i-5.5)*2.4 .215 .5
+wt: box 30 .3 1 water n 34 host
+rl: box 30 .44 1 rail n 34 host
+box .22 .08 .9 wood n 30 in rl pos (i-14.5) .25 0
+box 30 .08 .07 steel n 2 in rl pos 0 .31 (i-.5)*.5
+tree: grp n 150 host
+box .24 .5 .24 wood in tree pos 0 .25 0
+box .84 .5 .84 leaf in tree bev .05 pos 0 .68 0
+box .66 .5 .66 leaf in tree bev .05 pos 0 1.12 0 scl 1 .7+rand(p) 1
+stone: box .8 .45 .7 steel bev .12 n 30 host
+car: grp n 40 host
+let tint hsl(rand(p)*.9,.78,.56)
+box 1.5 .34 .84 white in car bev .06 pos 0 .36 0 col tint
+box .8 .32 .74 white in car bev .05 pos -.08 .66 0
+box .82 .2 .76 dark in car pos -.08 .66 0
+box .06 .1 .6 gold in car pos .75 .38 0
+cyl .17 .88 dark in car n 2 bev .03 pos (i-.5)*.9 .2 0 rot 90 0 0
+truck: grp n 16 host
+box .8 .92 .92 white in truck bev .06 pos 1.02 .66 0 col hsl(rand(p,3)*.9,.8,.55)
+box .3 .34 .94 dark in truck pos 1.16 .84 0
+box 2 1.14 .96 white in truck bev .04 pos -.44 .78 0
+cyl .19 .98 dark in truck n 3 bev .03 pos (i-1)*1.02+.12 .2 0 rot 90 0 0
+log: box 1 .34 .74 wood n 40 host bev .1
+train: box 2.5 1.5 .96 red n 24 host bev .08
+box 2.52 .34 .98 glass in train pos 0 .3 0 nosh
+coin: cyl .2 .07 gold bev .02 n 24 host
+hen: grp host
+box .52 .56 .62 white in hen bev .06 pos 0 .46 0
+box .4 .42 .4 white in hen bev .05 pos 0 .9 -.12
+box .1 .16 .22 red in hen bev .03 pos 0 1.16 -.12
+box .16 .1 .16 orange in hen bev .03 pos 0 .88 -.38
+box .08 .14 .06 red in hen pos 0 .76 -.36
+box .42 .06 .06 dark in hen pos 0 .97 -.2
+box .6 .26 .36 white in hen bev .05 pos 0 .48 .04
+box .28 .2 .16 white in hen bev .04 pos 0 .62 .36
+box .07 .2 .07 orange in hen n 2 pos (i-.5)*.22 .1 0

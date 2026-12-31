@@ -1,0 +1,31 @@
+name: test
+on: [push, pull_request]
+permissions: {contents: read}
+jobs:
+  core:
+    runs-on: ubuntu-latest
+    strategy: {matrix: {node: [20, 22, 24]}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '${{ matrix.node }}'}
+      - run: node test/core.mjs
+      - run: node test/fuzz.mjs 30 ${{ github.run_number }}
+  memory:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: sudo apt-get update && sudo apt-get install -y clang lld
+      - run: sh test/checked.sh 60 ${{ github.run_number }}
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: npm i --prefix ../pw playwright && npx --prefix ../pw playwright install --with-deps chromium
+      - run: |
+          export PW=$(realpath ../pw)/node_modules/
+          node test/parity.mjs && node test/worker.mjs && node test/robust.mjs

@@ -1,0 +1,14 @@
+// kinetic type: letters drop in with overshoot, one after another
+cam 0 .4 9 at 0 .2 0 fov 34
+bg #101418
+sky #9bb8ff #334 #000 i .6
+sun -2 4 5 i 2
+disc 3 3 4 size 20 col #fff i 4
+disc -4 1 2 size 16 col #ff5a36 i 6
+mat ink #ff5a36 r .22
+mat rail #e8ecf2 m 1 r .25
+let q loop(t,5)
+text "OGEE" 1.9 rad .17 each ink pos 0 keyb(q-i*.12,0,5,.7,.35) 0 rot keyo(q-i*.12,0,-120,.9,0) 0 0
+tube -4,0,0 4,0,0 rad .035 rail pos 0 -1.05 0 scl keyo(q-.4,0,.001,.9,1) 1 1
+text "SMALL FAST ALIVE" .34 rad .025 rail pos 0 -1.6 0 a smooth(.9,1.6,q)
+sph .06 ink n 40 pos rnd(11,5,3,2)+vec(0,sin(t+i)*.2,-1) scl .4+rand(i)

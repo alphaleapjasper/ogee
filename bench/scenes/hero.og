@@ -1,0 +1,12 @@
+cam 3 2 5 at 0 .6 0 fov 40
+sky #cfe0ff #998877 ao 0
+sun 3 5 2
+bg #20242c
+mat floor #ddd r .9
+mat orange #f52 r .35
+mat blue #28f r .2
+mat green #3c7 r .5
+pln 30 floor
+tor .7 .28 orange pos 0 1 0 rot t*30 t*50 0
+sph .4 blue pos 1.4 .4 .5
+box .8 green bev .1 pos -1.5 .4 .3 rot 0 t*20 0

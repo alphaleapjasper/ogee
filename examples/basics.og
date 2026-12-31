@@ -1,0 +1,10 @@
+cam 4 3 6 at 0 .6 0 fov 40
+sky #8cf #fff #a98
+mat gold #fc6 m 1 r .25
+mat wht #eee r .7 chk 1 #99a
+pln 12 wht
+box 1 1 1 #e43 pos -1.6 .5 0 bev .08 rot 0 t*40 0
+sph .6 gold pos 0 .6 0
+tor .5 .18 #3af pos 1.6 .7 0 rot 90 0 0
+cyl .3 1 #4c6 pos -.6 .5 1.6 bev .05
+cone .4 .9 #c4f pos .9 .45 1.6

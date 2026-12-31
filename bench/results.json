@@ -1,0 +1,149 @@
+{
+ "big": [
+  [
+   "3.6×",
+   "faster frames than three.js with no GPU, in a typical product scene"
+  ],
+  [
+   "12×",
+   "less processor time when only a small part moves"
+  ],
+  [
+   "2.8×",
+   "smaller download: 50 KB against 138 KB, scene included"
+  ],
+  [
+   "100",
+   "Lighthouse mobile score in worker mode. three.js scored 65"
+  ]
+ ],
+ "left": [
+  {
+   "title": "Shapes with shadows, time per frame",
+   "rows": [
+    [
+     "three.js",
+     55.22,
+     "55 ms"
+    ],
+    [
+     "Ogee",
+     15.31,
+     "15 ms"
+    ]
+   ]
+  },
+  {
+   "title": "One small moving part, time per frame",
+   "rows": [
+    [
+     "three.js",
+     43.8,
+     "44 ms"
+    ],
+    [
+     "Ogee",
+     3.63,
+     "3.6 ms"
+    ]
+   ]
+  },
+  {
+   "title": "1,000 spinning meshes, time per frame",
+   "rows": [
+    [
+     "three.js",
+     150.08,
+     "150 ms"
+    ],
+    [
+     "Ogee",
+     60.9,
+     "61 ms"
+    ]
+   ]
+  },
+  {
+   "title": "10,000 moving cubes, time per frame",
+   "rows": [
+    [
+     "three.js",
+     119.54,
+     "120 ms"
+    ],
+    [
+     "Ogee",
+     49.15,
+     "49 ms"
+    ]
+   ]
+  }
+ ],
+ "right": [
+  {
+   "title": "Download for the shapes scene, gzipped",
+   "rows": [
+    [
+     "three.js",
+     138280,
+     "138 KB"
+    ],
+    [
+     "Ogee",
+     49708,
+     "50 KB"
+    ]
+   ]
+  },
+  {
+   "title": "Script time per frame, 10,000 cubes on the GPU path",
+   "rows": [
+    [
+     "three.js",
+     1.51,
+     "1.5 ms"
+    ],
+    [
+     "Ogee",
+     0.29,
+     "0.3 ms"
+    ]
+   ]
+  },
+  {
+   "title": "From command to finished image",
+   "rows": [
+    [
+     "Blender",
+     14.4,
+     "14.4 s"
+    ],
+    [
+     "Ogee",
+     0.12,
+     "0.12 s"
+    ]
+   ]
+  },
+  {
+   "title": "Tokens an agent writes for the same scene",
+   "rows": [
+    [
+     "Blender",
+     863,
+     "863"
+    ],
+    [
+     "three.js",
+     541,
+     "541"
+    ],
+    [
+     "Ogee",
+     151,
+     "151"
+    ]
+   ]
+  }
+ ]
+}

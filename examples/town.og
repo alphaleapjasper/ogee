@@ -1,0 +1,28 @@
+// prefab + instancing: a whole town from a few lines
+cam 9 8 11 at 0 0 0 fov 30
+sky #bfe3ff #fff2dc #6d8a5a
+sun 5 7 2 i 3
+fog #dcecf5 .02
+mat grass #8ccf6a r .95
+mat road #5a6272 r .9
+mat roof #e4572e r .7
+mat trunk #7a5230 r .9
+mat leaf #3f9b4f r .8
+mat car #ffc914 r .3
+mat dark #222 r .6
+def tree h
+ cyl .05 h trunk pos 0 h/2 0
+ sph .3 leaf n 3 pos vec(sin(i*2.1)*.13,h+i*.14,cos(i*2.1)*.13) scl 1-i*.2
+end
+def house w
+ box w .7 w bev .02 pos 0 .35 0 col mix(#fff,hsl(rand(p),.6,.75),.7)
+ cone w*.85 .5 roof pos 0 .95 0
+end
+pln 40 grass
+pln 1.2 40 road pos 0 .01 0
+pln 40 1.2 road pos 0 .011 0
+house .8 n 24 pos vec((mod(i,6)-2.5)*1.9+if(mod(i,6)-2.5,.4,-.4),0,(floor(i/6)-1.5)*2.6+if(floor(i/6)-1.5,.3,-.3)) rot 0 rand(i)*20-10 0
+tree .4 n 60 pos rnd(15,0,15,3)+vec(1,0,1) scl .7+rand(i,2)*.6
+c: grp n 6 pos vec(mod(t*1.6+i*3,16)-8,0,(mod(i,2)-.5)*.5) rot 0 0 0
+box .55 .16 .26 car bev .04 pos 0 .17 0 in c
+box .28 .13 .22 dark bev .04 pos -.03 .29 0 in c

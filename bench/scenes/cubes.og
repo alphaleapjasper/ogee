@@ -1,0 +1,6 @@
+cam 0 14 26 at 0 0 0 fov 40
+sky #cfe0ff #998877 ao 0
+sun 3 5 2 sh 0
+bg #20242c
+mat c #fff r .5
+box .3 c n 10000 pos grid(100,1,100,.4)+vec(0,sin(t+i*.01),0) rot t*50+i 0 0 col hsl(i/n,.7,.6)

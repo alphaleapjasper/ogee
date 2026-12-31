@@ -1,0 +1,7 @@
+<!doctype html><meta name=viewport content="width=device-width"><style>body{margin:0}canvas{width:100vw;height:100vh;display:block}</style><canvas id=c></canvas>
+<script type=module>
+import{ogee}from'/dist/ogee.js'
+const n=location.search.slice(1).split('&')[0],q=new URLSearchParams(location.search),play=await import(`/examples/showcase/${n}.js`).catch(()=>null)
+const s=await ogee(document.getElementById('c'),`/bench/out/ogb/${n}.ogb`,{adapt:false,fps:1000,dpr:1,backend:q.get('be')||'cpu',...(q.get('cores')&&{cores:+q.get('cores')})});play?.default(s,{demo:1})
+window.S=s
+</script>

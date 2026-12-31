@@ -1,0 +1,27 @@
+// one-button runner. JS moves jy, sq, d and the host nodes; everything else is declared here
+let wide if(asp-1.2,1,0) // portrait phones: step back and centre the runner
+cam mix(.7,1.2,wide) 2.1 mix(12,9.5,wide) at mix(.7,1.2,wide) mix(1.7,1.25,wide) 0 fov 30
+bg #2ec4b6 #a8e6cf
+sky #ffffff #d8fff5 #2a8a7c
+sun -2 5 4 i 2.6
+mat skin #ff7a3d r .4
+mat dark #14213d r .25
+mat white #fff r .3
+mat floor #ffd166 r .9 chk 1 #ffc443
+mat rock #14213d r .6
+mat coin #ffd166 m 1 r .2
+var jy 0
+var sq 1
+var d 0
+pln 40 20 floor pos -mod(d,2) 0 0
+g: grp pos -1.2 jy 0 rot 0 28 0 scl 2-sq sq 2-sq
+blob res 56 skin in g
++ ell .42 .5 .4 at 0 .55 0
++ cap .09 .3 at .16 .1 .02 k .1 mir
++ cap .05 .3 at .14 1.2 0 rot 0 0 -18 k .08 mir
++ sph .08 at .2 1.38 0 k .04 mir
+sph .085 white in g n 2 pos vec((i*2-1)*.14,.75,.34)
+sph .045 dark in g n 2 pos vec((i*2-1)*.14,.75,.405)
+obs: box .55 .8 .8 rock bev .1 n 4 host pos 30 0 0
+gold: cyl .26 .09 coin bev .03 n 4 host pos 30 0 0 rot 90 0 0
+sph .5 white n 7 pos vec(mod(i*3.1-d*.25,20)-9,3.6+.7*sin(i*5),-3.5) scl vec(1.7,.6,.6)*(.6+.5*rand(i)) nosh

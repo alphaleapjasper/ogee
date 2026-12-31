@@ -1,0 +1,22 @@
+// a 128 x 128 block world. 16,384 columns whose height, colour and trees all come from one formula
+let x mod(i,128)-63.5
+let z floor(i/128)-63.5
+let hill 8*noise(x*.06+1.9*noise(z*.055+7)+3)+7*noise(z*.055+1.8*noise(x*.06+20)+11)
+let land hill+4.5-.0046*(x*x+z*z)
+let y max(-4,floor(land))
+let r rand(i)
+let wood step(.93,r)*step(1.5,y)*step(y,6.5)
+cam 80*sin(t*.07+mx+2) 40+my*14 80*cos(t*.07+mx+2) at 0 -5 0 fov 33
+bg #6bbcff #e3f4ff
+sky #cfe9ff #fbf1dc #7d8b5a
+sun -5 5 3 i 3.1
+fog #d6ecfb .0028
+mat m #fff r .95
+mat sea #1498de r .1
+mat fluff #ffffff r 1
+box 1 12 1 m n 16384 pos vec(x,y-6,z) col mix(if(y-8.5,#ffffff,if(y-6.5,#8b93a7,if(y-.5,mix(#74c947,#54a83e,rand(i,3)),#f1dc9f))),#000,.12*r)
+box 128 1 128 sea pos 0 -.85 0 nosh
+box .3 2.4 .3 #7a5230 n 16384 pos vec(x,y+1.2,z) scl wood
+box 2.2 1.7 2.2 m n 16384 pos vec(x,y+2.8+.6*r,z) scl wood col mix(#2f8f46,#1f6f3c,rand(i,5))
+box 1.2 1 1.2 m n 16384 pos vec(x,y+4+.6*r,z) scl wood col #3aa354
+box 1 1 1 fluff n 22 pos vec(mod(rand(i)*140+t*1.4,140)-70,24+3*rand(i,4),(rand(i,2)-.5)*110) scl 5+6*rand(i,5) 1.2 3+3*rand(i,6)

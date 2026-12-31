@@ -1,0 +1,50 @@
+// a toy car in an open world: drive.js steers it, and everything loose can be knocked over
+var cx 0
+var cz 0
+var st 0    // steering, degrees
+var sp 0    // wheel spin, degrees
+cam cx+10 12.5 cz+13 at cx .2 cz fov 27
+bg #ff9a4d #ffb673
+sky #fff3e2 #ffc48c #d9652e
+sun 5 8 -2 i 2.4
+lamp cx-9 5 cz+9 col #ff4f86 i 46 r 30     // two coloured lamps follow the car and paint the ground
+lamp cx+8 5 cz+10 col #ffe45c i 34 r 26
+mat ground #ff8f45 r 1
+mat red #f0443a r .35
+mat dark #33272a r .6
+mat glass #ffe9d6 r .1
+mat gold #ffd23f e 1.6
+mat clay #fff0ea r .8
+mat bark #b9663a r .9
+mat leaf #d8e04a r .75
+mat ink #ffd9b3 r 1
+mat blue #3d6bff r .25
+pln 400 ground
+car: grp host
+box 1.2 .4 2.4 red in car bev .1 pos 0 .62 0
+box 1.02 .46 1.05 red in car bev .1 pos 0 1.02 -.12
+box .9 .3 1.08 glass in car bev .03 pos 0 1.05 -.12
+box 1.05 .3 .7 glass in car bev .03 pos 0 1.05 -.12
+box 1.28 .16 .22 dark in car n 2 bev .05 pos 0 .48 (i-.5)*2.42
+box 1.26 .1 .62 dark in car n 2 bev .04 pos 0 .66 (i-.5)*1.56
+box .2 .14 .06 gold in car n 2 pos (i-.5)*.8 .66 1.2
+box .16 .12 .06 red in car n 2 pos (i-.5)*.9 .66 -1.2
+sph .07 gold in car n 4 pos (i-1.5)*.25 1.3 .32
+box .9 .05 .12 dark in car pos 0 1.26 .3
+cyl .3 .16 dark in car bev .05 pos 0 .8 -1.28 rot 90 0 0
+cyl .36 .28 dark in car n 4 bev .07 pos vec((mod(i,2)-.5)*1.2,.36,(floor(i/2)-.5)*1.56) rot sp if(i-1.5,st,0) 90
+cyl .17 .3 glass in car n 4 bev .02 pos vec((mod(i,2)-.5)*1.2,.36,(floor(i/2)-.5)*1.56) rot sp if(i-1.5,st,0) 90
+tree: grp host n 26
+cyl .11 .8 bark in tree pos 0 .4 0
+cyl .5 1.9 .85 leaf in tree bev .12 pos 0 1.6 0 col mix(#d8e04a,#f2c230,rand(p)*.7)
+rock: box 1 .7 .8 clay host n 22 bev .16
+brick: box 1 .44 .46 clay host n 60 bev .06
+pin: lathe 0,-.5 .16,-.5 .2,-.2 .09,.22 .12,.38 0,.5 clay host n 10 smooth
+ball: sph .62 blue host
+l0: text "O" 2 clay host rad .22
+l1: text "G" 2 clay host rad .22
+l2: text "E" 2 clay host rad .22
+l3: text "E" 2 clay host rad .22
+text "DRIVE" 1.5 ink rad .09 nosh pos -1.6 .02 3.6 rot -90 38 0
+tor 2 .05 ink nosh pos 14 0 -9
+ext -.5,0 0,.6 .5,0 .2,0 .2,-.7 -.2,-.7 -.2,0 depth .02 ink n 5 nosh pos vec(4+i*1.9,.01,-2.5-i*1.4) rot -90 -54 0

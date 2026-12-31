@@ -1,0 +1,31 @@
+# Changelog
+
+## 0.2.0
+
+Rendering
+- The software renderer draws on several cores when one is not enough. Helpers are plain workers without shared memory, so no special HTTP headers are needed. Output is identical to one core. Option `cores`, reading `scene.cores`.
+- Faster rasteriser for small triangles, tighter depth rejection, shadow casters culled when their shadow cannot reach the picture.
+- A value used in several properties is computed once.
+- The GPU context can be lost and restored; the scene carries on.
+
+Correctness
+- Rounded boxes had wrong proportions at the highest detail level, seen close up (a buffer two entries short). Found by rendering the same scene in Blender. Every shape is now tested at every detail level, and the kernel is fuzzed with bounds checks on.
+- `mod(i,k)` and `floor(i/k)` are exact for whole numbers. Before, `mod(7,7)` could give 7.
+- Children no longer inherit the size of a parent's shape, only its `pos rot scl`.
+- `scene.host()` handles stay valid when memory grows. `set()` inside `on()` no longer starts extra loops.
+- Scenes at reduced resolution sharpen once and then sleep.
+
+Safety
+- Damaged `.ogb` files are rejected instead of being read past their end. A fuzz test covers this and the compiler.
+- Loading errors carry a code: `fetch`, `unsupported`, `csp`, `binary`, `version`. `supported()` tells you up front.
+- Reserved words used as labels, lets or vars, missing values, and oversized expressions are errors with a fix.
+
+Added
+- 12 showcase scenes in `examples/showcase`, measured against the originals.
+- TypeScript definitions, CI workflow.
+
+Breaking: the binary format is version 2. Rebuild `.ogb` files.
+
+## 0.1.0
+
+First version.

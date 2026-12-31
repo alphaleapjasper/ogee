@@ -1,0 +1,258 @@
+[
+ {
+  "name": "flight",
+  "orig": {
+   "ms": 38.5,
+   "cpu": 46.3,
+   "kb": 162.7,
+   "reqs": 7,
+   "first": 569,
+   "runs": 3
+  },
+  "cycles": null,
+  "ogee": {
+   "ms": 15.2,
+   "cpu": 50.9,
+   "kb": 51.2,
+   "reqs": 4,
+   "first": 141,
+   "runs": 3,
+   "scene": 1886,
+   "lines": 56
+  }
+ },
+ {
+  "name": "drive",
+  "orig": {
+   "ms": 402.6,
+   "cpu": 436.3,
+   "kb": 3878.4,
+   "reqs": 175,
+   "first": 751,
+   "runs": 3
+  },
+  "cycles": null,
+  "ogee": {
+   "ms": 12.6,
+   "cpu": 41,
+   "kb": 53.7,
+   "reqs": 5,
+   "first": 127,
+   "runs": 3,
+   "scene": 1694,
+   "lines": 84
+  }
+ },
+ {
+  "name": "globe",
+  "orig": {
+   "ms": 38.5,
+   "cpu": 43.8,
+   "kb": 373.6,
+   "reqs": 2,
+   "first": 993,
+   "runs": 3
+  },
+  "cycles": null,
+  "ogee": {
+   "ms": 22,
+   "cpu": 78.5,
+   "kb": 52.2,
+   "reqs": 5,
+   "first": 115,
+   "runs": 3,
+   "scene": 701,
+   "lines": 35
+  }
+ },
+ {
+  "name": "crossing",
+  "orig": {
+   "ms": 119.9,
+   "cpu": 128.8,
+   "kb": 143.2,
+   "reqs": 4,
+   "first": 774,
+   "runs": 3
+  },
+  "cycles": null,
+  "ogee": {
+   "ms": 27.3,
+   "cpu": 84.4,
+   "kb": 53.6,
+   "reqs": 5,
+   "first": 196,
+   "runs": 3,
+   "scene": 1625,
+   "lines": 89
+  }
+ },
+ {
+  "name": "waves",
+  "orig": {
+   "ms": 5.5,
+   "cpu": 8.9,
+   "kb": 124.1,
+   "reqs": 3,
+   "first": 114,
+   "runs": 3
+  },
+  "cycles": null,
+  "ogee": {
+   "ms": 24.1,
+   "cpu": 82.4,
+   "kb": 50.3,
+   "reqs": 4,
+   "first": 149,
+   "runs": 3,
+   "scene": 536,
+   "lines": 9
+  }
+ },
+ {
+  "name": "mosaic",
+  "orig": {
+   "ms": 136.4,
+   "cpu": 150,
+   "kb": 132.9,
+   "reqs": 4,
+   "first": 936,
+   "runs": 3
+  },
+  "cycles": null,
+  "ogee": {
+   "ms": 51.8,
+   "cpu": 166.9,
+   "kb": 50.3,
+   "reqs": 4,
+   "first": 238,
+   "runs": 3,
+   "scene": 546,
+   "lines": 14
+  }
+ },
+ {
+  "name": "pick",
+  "orig": {
+   "ms": 29.5,
+   "cpu": 34.3,
+   "kb": 125.5,
+   "reqs": 3,
+   "first": 193,
+   "runs": 3
+  },
+  "cycles": null,
+  "ogee": {
+   "ms": 14.2,
+   "cpu": 48.7,
+   "kb": 50.5,
+   "reqs": 5,
+   "first": 108,
+   "runs": 3,
+   "scene": 572,
+   "lines": 17
+  }
+ },
+ {
+  "name": "voxels",
+  "orig": {
+   "ms": 64.7,
+   "cpu": 70.2,
+   "kb": 133.5,
+   "reqs": 4,
+   "first": 293,
+   "runs": 3
+  },
+  "cycles": null,
+  "ogee": {
+   "ms": 28.4,
+   "cpu": 101.3,
+   "kb": 50.7,
+   "reqs": 4,
+   "first": 201,
+   "runs": 3,
+   "scene": 1370,
+   "lines": 21
+  }
+ },
+ {
+  "name": "donut",
+  "orig": null,
+  "cycles": {
+   "import_s": 0.46,
+   "build_s": 0.33,
+   "render_s": 31.81,
+   "samples": 32
+  },
+  "ogee": {
+   "ms": 22.6,
+   "cpu": 80.6,
+   "kb": 50.8,
+   "reqs": 4,
+   "first": 283,
+   "runs": 3,
+   "scene": 1262,
+   "lines": 43
+  }
+ },
+ {
+  "name": "rings",
+  "orig": null,
+  "cycles": {
+   "import_s": 0.46,
+   "build_s": 0.21,
+   "render_s": 27.06,
+   "samples": 32
+  },
+  "ogee": {
+   "ms": 38.5,
+   "cpu": 131.9,
+   "kb": 50.4,
+   "reqs": 4,
+   "first": 162,
+   "runs": 3,
+   "scene": 742,
+   "lines": 20
+  }
+ },
+ {
+  "name": "bloom",
+  "orig": null,
+  "cycles": {
+   "import_s": 0.41,
+   "build_s": 0.15,
+   "render_s": 30.24,
+   "samples": 32
+  },
+  "ogee": {
+   "ms": 32.7,
+   "cpu": 112.6,
+   "kb": 50.4,
+   "reqs": 4,
+   "first": 165,
+   "runs": 3,
+   "scene": 617,
+   "lines": 16
+  }
+ },
+ {
+  "name": "starship",
+  "orig": null,
+  "cycles": {
+   "import_s": 0.41,
+   "build_s": 0.2,
+   "render_s": 13.91,
+   "samples": 32
+  },
+  "ogee": {
+   "ms": 18.9,
+   "cpu": 63.4,
+   "kb": 51.3,
+   "reqs": 5,
+   "first": 110,
+   "runs": 3,
+   "scene": 2647,
+   "lines": 48
+  }
+ }
+]

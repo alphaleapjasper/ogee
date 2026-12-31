@@ -1,0 +1,10 @@
+cam 0 1.6 5 at 0 .55 0 fov 35
+sky #cfe0ff #998877 ao 0
+sun 3 5 2
+bg #f4f1ea
+mat floor #f4f1ea r .9
+mat ora #f52 r .3
+mat navy #234 r .4
+pln 20 floor
+box 1.6 1 .5 navy bev .08 pos 0 .5 0
+sph .16 ora pos 1.2 .16+abs(sin(t*3))*.4 0
