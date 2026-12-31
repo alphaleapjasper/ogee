@@ -247,6 +247,7 @@ const shot = async g => (await g.screenshot()).toString('base64'),
   g.errs = []
   g.on('pageerror', e => g.errs.push(e.message))
   await g.goto('http://localhost:8143/single')
+  await g.waitForFunction('typeof scene !== "undefined" && scene.stats.frames > 0')
   await wait(g, 1500)
   const r = await g.evaluate(() => [
     scene.cores,

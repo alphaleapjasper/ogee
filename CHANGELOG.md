@@ -1,11 +1,16 @@
 # Changelog
 
-## Unreleased
+## 0.2.1
 
+Fixes only; scenes and code need no changes. Recommended for everyone, above all on phones.
+
+- **Freeze:** a scene in which every shape has size 0 at one point, such as `sph 1 scl t` at its first frame, never finished drawing. The compiler never finished on an SVG path with a number right after `z`; it now reports an error.
+- **One-file pages:** whether a page made with `ogee3d html` could start depended on chance, on which bytes the engine file happened to begin with.
 - **Battery:** with several cores and reduced resolution, a scene that stopped moving kept switching between sharp and blurry instead of sleeping. It now sharpens once and sleeps.
-- An instance whose position or size is infinite or not a number, for example after an overflow, is skipped, and a camera or light value like that counts as 0. Either could read outside the kernel's memory.
+- A shape or instance whose position or size is infinite or not a number, for example after an overflow, is skipped, and a camera or light value like that counts as 0. Either could read outside the kernel's memory.
 - Scenes with tens of thousands of detailed shapes no longer reserve too little memory for triangles. Beyond 4 million triangles they switch to coarser detail.
-- Shadows of shapes far larger than the scene are drawn up to 5 times faster. Found by the fuzzer in CI.
+- Shadows of shapes far larger than the scene are drawn up to 5 times faster.
+- The compiler reports a constant too large for the engine (1e18) as an error on its line, instead of producing a file that does not load.
 
 ## 0.2.0
 

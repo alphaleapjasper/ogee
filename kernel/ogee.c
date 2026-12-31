@@ -98,6 +98,7 @@ static f32 rf(void) {
   u32 b;
   __builtin_memcpy(&b, rp, 4);
   rp += 4;
+  if ((b & 0x7fffffff) > 0x5d800000) bad = 1; // see HUGE_ in m.h
   if ((b >> 23 & 255) == 255) {
     bad = 1;
     return 0;
@@ -473,17 +474,16 @@ static void evalnode(Node *nd, u32 first) {
           w.r1 = PM(P->r1);
           w.r2 = PM(P->r2);
         }
-        // An overflow, or a size beyond 1e18, must not reach the rasteriser: such an instance is not drawn.
-        // Compared as integers, because -ffast-math assumes that NaN does not exist
-        V top = SI(0x5d800000), abs_ = SI(0x7fffffff);
-#define HUGE_(v) ((V)wasm_i32x4_gt(wasm_v128_and(v, abs_), top))
         if (any(vor(vor(HUGE_(w.r0), HUGE_(w.r1)), vor(HUGE_(w.r2), HUGE_(w.c))))) w.r0 = w.r1 = w.r2 = w.c = S(0);
         Inst *O = inst + q;
         V df = vor(vor(vxor(w.r0, O->r0), vxor(w.r1, O->r1)), vor(vxor(w.r2, O->r2), vxor(w.c, O->c)));
         if (first || any(df)) {
           *O = w;
           chg[q] = 1;
-          if (g) bsphere(q, g);
+          if (g) {
+            bsphere(q, g);
+            if (any(HUGE_(bsp[q]))) O->r0 = O->r1 = O->r2 = bsp[q] = S(0);
+          }
         }
       }
     }
@@ -995,6 +995,7 @@ static u32 fit(void) { // returns 1 if fit changed
     for (u32 i = nd->base; i < nd->base + nd->n; i++) {
       f32 q[4];
       wasm_v128_store(q, bsp[i]);
+      if (q[3] <= 0) continue; // size 0: casts nothing
       f32 u = q[0] * Lu[0] + q[1] * Lu[1] + q[2] * Lu[2], v = q[0] * Lv[0] + q[1] * Lv[1] + q[2] * Lv[2];
       a = fmn(a, u - q[3]);
       c = fmx(c, u + q[3]);
@@ -1016,7 +1017,8 @@ static u32 fit(void) { // returns 1 if fit changed
     b = tv - 1;
     d = tv + 1;
   }
-  f32 e = fmx(c - a, d - b) * .5f * 1.02f, u = (a + c) / 2, v = (b + d) / 2;
+  // never 0: with every caster shrunk to a point the loops below would not end
+  f32 e = fmx(1e-3f, fmx(c - a, d - b) * .5f * 1.02f), u = (a + c) / 2, v = (b + d) / 2;
   if (fitok && fabsf(u - fc[0]) + (c - a) * .5f <= fc[2] && fabsf(v - fc[1]) + (d - b) * .5f <= fc[2] &&
       fc[2] < e * 1.7f)
     return 0;

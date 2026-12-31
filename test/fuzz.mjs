@@ -1,4 +1,5 @@
 // node test/fuzz.mjs [seconds] — corrupted .ogb files and random source must fail cleanly: never hang, never break the next scene
+import { Worker } from 'node:worker_threads'
 import { compile } from '../src/compile.js'
 import { readFileSync, readdirSync } from 'node:fs'
 const E = new URL('../examples/', import.meta.url),
@@ -32,13 +33,44 @@ let n = 0,
   errs = 0
 const T0 = performance.now()
 let objects = 0 // in the scene that ran last
+// watchdog: a file or source that never finishes would block this thread for good, so another thread names it and ends the run
+const seen = new Int32Array(new SharedArrayBuffer(12)),
+  held = new Uint8Array(new SharedArrayBuffer(1 << 20))
+const dog = new Worker(
+  `const { workerData: { seen, held } } = require('worker_threads')
+  let last = -1, since = Date.now()
+  setInterval(() => {
+    const n = Atomics.load(seen, 0)
+    if (n !== last) return (last = n), (since = Date.now())
+    if (!seen[1] || Date.now() - since < 60000 + seen[2] * 2) return
+    require('fs').writeSync(1, 'FAIL: no end after ' + (60 + seen[2] / 500) + ' s: ' + Buffer.from(held.slice(0, seen[1])).toString('base64') + '\\n')
+    process.kill(process.pid, 'SIGKILL')
+  }, 1000)`,
+  { eval: true, workerData: { seen, held } },
+)
+dog.unref()
+const hold = b => {
+  held.set(b.subarray(0, held.length))
+  seen[1] = Math.min(b.length, held.length)
+  seen[2] = 0
+  Atomics.add(seen, 0, 1)
+}
 const run = b => {
+  hold(b)
+  try {
+    return draw(b)
+  } finally {
+    seen[1] = 0
+  }
+}
+const draw = b => {
   objects = 0
   const x = new WebAssembly.Instance(mod, {}).exports,
     p = x.alloc(b.length + 16)
   new Uint8Array(x.memory.buffer).set(b, p)
   if (x.load(p, b.length) < 0) return 0
-  objects = x.info(5)
+  objects = seen[2] = x.info(5)
+  if (objects > 100000) return (x.size(96, 64), x.tick(0), 1) // correct, but drawing so many shapes takes minutes
   x.size(96, 64)
   for (const t of [0, 0.5]) {
     x.tick(t)
@@ -125,6 +157,7 @@ while (performance.now() - T0 < SEC * 1000) {
   }
   s = s.join('\n')
   let r
+  hold(new TextEncoder().encode(s))
   try {
     r = compile(s)
   } catch (e) {

@@ -1,6 +1,6 @@
 {
   "name": "ogee3d",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "A language, compiler and renderer for 3D, motion and games in the browser, written for AI agents. About 50 KB gzipped, runs with or without a GPU.",
   "type": "module",
   "license": "MIT",

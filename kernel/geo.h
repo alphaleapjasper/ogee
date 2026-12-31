@@ -56,6 +56,8 @@ static NI u32 octp(V n) {
 }
 static COLD Mesh mend() { // normalize, pack, compact
   for (u32 i = 0; i < mb.nv; i++) {
+    mb.P[i] = wasm_v128_andnot(mb.P[i], HUGE_(mb.P[i]));
+    mb.N[i] = wasm_v128_andnot(mb.N[i], HUGE_(mb.N[i]));
     V n = mb.N[i], d = mul(n, n);
     f32 l = sqrtf(L0(d, 0) + L0(d, 1) + L0(d, 2));
     f32 a = L0(n, 3);

@@ -1,6 +1,7 @@
 // node test/core.mjs — no dependencies, no browser
 import { compile, open } from '../src/node.js'
 import { readFileSync, readdirSync } from 'node:fs'
+import { spawnSync } from 'node:child_process'
 let ok = 0,
   bad = 0
 const T = (n, c, x = '') => {
@@ -161,6 +162,33 @@ for (const e of [
     }),
     d = Math.max(...b.flatMap(v => v.map((q, i) => Math.abs(q - b[0][i]))))
   T('detail levels agree: ' + e, d < 0.09, b)
+}
+// a scene in which everything has size 0, and a path with a number after z, once caused endless loops. Run in a child process, so that it can fail
+for (const src of [
+  'sph 1 scl 0',
+  'sph 1 scl t',
+  'box 1 n 5 scl 0',
+  'sph 1 pos 0 0 1e9 scl 0',
+  'sph 1 scl 1e-30',
+  'ext "M0 0L1 0L1 1z 9 0" depth .1\nsph 1',
+]) {
+  const code = `import{compile,open}from${JSON.stringify(new URL('../src/node.js', import.meta.url).href)};const r=compile(${JSON.stringify(src)});if(!r.errs.length){const s=open(r.bin,64,64);s.frame(0);s.frame(1)}`
+  T(
+    'comes to an end: ' + src,
+    spawnSync(process.execPath, ['--input-type=module', '-e', code], { timeout: 10000 }).status === 0,
+  )
+}
+// an embedded engine must be told from an address whatever its bytes: base64 may contain a slash early on
+{
+  const m = readFileSync(new URL('../src/ogee.js', import.meta.url), 'utf8').match(/\/\^\(H4sI[^/]*\//)
+  const is = m && new RegExp(m[0].slice(1, -1))
+  const raw = readFileSync(new URL('../dist/ogee.wasm', import.meta.url))
+  T(
+    'embedded engine is recognised, addresses are not',
+    is &&
+      [raw, gzipSync(raw, { level: 9 }), gzipSync(raw, { level: 1 })].every(b => is.test(b.toString('base64'))) &&
+      !['./ogee.wasm', '/ogee.wasm', 'https://x.y/ogee.wasm', 'ogee.wasm'].some(u => is.test(u)),
+  )
 }
 // an instance whose maths goes wrong is not drawn, and does not harm the others
 {

@@ -499,8 +499,8 @@ class W {
     return this
   }
   num(v) {
-    if (!isFinite(Math.fround(v)))
-      throw new E('nan', 'a number on this line is infinite or too large', 'keep every value below 1e38')
+    if (!(Math.abs(v) < 1e18))
+      throw new E('nan', 'a number on this line is infinite or too large', 'keep every value below 1e18')
     const m = Math.round(v * 1000)
     if (Math.abs(m) < 2 ** 26 && Math.abs(m / 1000 - v) <= Math.abs(v) * 2e-4)
       this.big((((m << 1) ^ (m >> 31)) >>> 0) * 2)
@@ -735,6 +735,8 @@ function svg(d, tol = 10) {
   }
   while (i < T.length) {
     if (/[a-zA-Z]/.test(T[i])) c = T[i++]
+    else if (c === 'z' || c === 'Z')
+      throw new E('svg', `number ${T[i]} after z in path`, 'start the next part with a command such as M') // z takes none: this would never end
     const r = c === c.toLowerCase(),
       C = c.toUpperCase(),
       ox = r ? x : 0,

@@ -18,6 +18,8 @@ const hw = () =>
       return false
     }
   })())
+// is a string the engine itself or its address? base64 may contain slashes, so go by how gzip and wasm files begin
+const B64 = /^(H4sI|AGFzb)/
 const fail = (code, m) => Object.assign(Error('ogee: ' + m), { code })
 const get = async u => {
   let r
@@ -77,7 +79,7 @@ const wasm = o =>
       throw fail('unsupported', 'this browser has no WebAssembly SIMD (needs Chrome 91, Firefox 89 or Safari 16.4)')
     let w = o.wasm ?? new URL('./ogee.wasm', import.meta.url)
     if (w instanceof WebAssembly.Module) return w
-    if (typeof w === 'string' && !/[:.\/]/.test(w.slice(0, 64))) w = Uint8Array.from(atob(w), c => c.charCodeAt())
+    if (typeof w === 'string' && B64.test(w)) w = Uint8Array.from(atob(w), c => c.charCodeAt())
     if (w[0] === 31)
       w = await new Response(new Blob([w]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
     try {
@@ -116,7 +118,7 @@ const remote = async (cv, src, o) => {
     }
   }
   const { on, worker, compile, compiler, track, ...p } = o
-  if (typeof p.wasm === 'string' && /[:.\/]/.test(p.wasm.slice(0, 64))) p.wasm = new URL(p.wasm, document.baseURI).href
+  if (typeof p.wasm === 'string' && !B64.test(p.wasm)) p.wasm = new URL(p.wasm, document.baseURI).href
   const post = (m, ...a) => {
       w.postMessage({ m, a })
     },

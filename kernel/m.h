@@ -120,6 +120,10 @@ static void *al(u32 n) {
   need(hp + 64);
   return (void *)p;
 }
+// Infinite, NaN or beyond 1e18. Such a number must not reach the rasteriser: loops would not end and indices would
+// leave their tables. It is stopped wherever numbers come in: rf() constants in the file, mend() shapes, evalnode()
+// instances, tick() camera and lights. Compared as integers, because -ffast-math assumes that NaN does not exist
+#define HUGE_(v)   ((V)wasm_i32x4_gt(wasm_v128_and(v, SI(0x7fffffff)), SI(0x5d800000)))
 #define AL(T, n)   ((T *)al(sizeof(T) * (n)))
 #define cpy        __builtin_memcpy
 #define zero(p, n) __builtin_memset(p, 0, n)
