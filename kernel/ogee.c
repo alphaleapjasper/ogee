@@ -1055,7 +1055,27 @@ static void sraster(f32 *D, u32 i) { // orthographic depth, keeps max height alo
     f32 A0 = b[1] - c[1], B0 = c[0] - b[0], A1 = c[1] - a[1], B1 = a[0] - c[0], A2 = a[1] - b[1], B2_ = b[0] - a[0],
         ia = 1 / ar, zx = (A0 * a[2] + A1 * b[2] + A2 * c[2]) * ia, zy = (B0 * a[2] + B1 * b[2] + B2_ * c[2]) * ia;
     V rmp = F4(0, 1, 2, 3);
+    // A triangle can be far larger than the map. For each row, walk only the texels that lie inside all three edges
+    u32 big = (x1 - x0) * (y1 - y0) > 4096;
+    const f32 ea[3] = {A0, A1, A2}, eb[3] = {B0, B1, B2_}, ex[3] = {b[0], c[0], a[0]}, ey[3] = {b[1], c[1], a[1]};
+    const i32 bx0 = x0, bx1 = x1;
     for (i32 y = y0; y <= y1; y++) {
+      if (big) {
+        f32 lo = bx0, hi = bx1;
+        for (u32 k = 0; k < 3; k++) {
+          f32 q = eb[k] * (y + .5f - ey[k]);
+          if (fabsf(ea[k]) < 1e-12f) continue;
+          q = ex[k] - q / ea[k];
+          f32 m = 2 + fabsf(q) * 1e-5f + fabsf(ex[k]) * 1e-5f; // rounding can only make the span wider
+          if (ea[k] > 0)
+            lo = fmx(lo, q - m);
+          else
+            hi = fmn(hi, q + m);
+        }
+        if (lo > hi) continue;
+        x0 = (i32)lo & ~3;
+        x1 = (i32)hi;
+      }
       f32 X = x0 + .5f, Y = y + .5f;
       V e0 = mad(S(A0), rmp, S(A0 * (X - b[0]) + B0 * (Y - b[1]))),
         e1 = mad(S(A1), rmp, S(A1 * (X - c[0]) + B1 * (Y - c[1]))),

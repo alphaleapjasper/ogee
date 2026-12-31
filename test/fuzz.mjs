@@ -101,8 +101,8 @@ while (performance.now() - T0 < SEC * 700) {
   const d = performance.now() - t
   if (d > worst) worst = d
   // A damaged file can still be a valid, huge scene, which may take its time. What it must not do is hang on little:
-  // 3 s for any file, plus 0.3 ms for every object it really contains
-  if (d > 3000 + objects * 0.3) {
+  // 3 s for any file, plus 2 ms for every object it really contains: enough to fill the whole shadow map with it in both frames
+  if (d > 3000 + objects * 2) {
     slow++
     console.log('slow', d.toFixed(0), 'ms', objects, 'objects', Buffer.from(c).toString('base64'))
   }

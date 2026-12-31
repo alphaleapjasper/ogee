@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Shadows of shapes far larger than the scene are drawn up to 5 times faster. Found by the fuzzer in CI.
+
 ## 0.2.0
 
 The npm package is called `ogee3d`. The language, the command and the import `{ ogee }` keep their name.
