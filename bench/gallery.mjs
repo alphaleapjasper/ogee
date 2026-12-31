@@ -33,7 +33,7 @@ wr(D+'README.md',`# Showcase
 
 Twelve famous three.js and Blender works, remade in Ogee and measured. The eight three.js originals run unmodified next to our remakes. For the four Blender subjects we made our own scene and rendered it in both Cycles and Ogee.
 
-Open one: \`npx ogee html examples/showcase/voxels.og\`. Scenes with a \`.js\` file next to them (${L.filter(e=>existsSync(D+e.name+'.js')).map(e=>'`'+e.name+'`').join(', ')}) export one function: \`(await import('./drive.js')).default(scene)\`.
+Open one, from a clone of this repository: \`node bin/ogee.js html examples/showcase/voxels.og\`. Scenes with a \`.js\` file next to them (${L.filter(e=>existsSync(D+e.name+'.js')).map(e=>'`'+e.name+'`').join(', ')}) export one function: \`(await import('./drive.js')).default(scene)\`.
 
 ${how}. A 1-pixel read-back after each frame makes the driver finish its work. Numbers: [results.json](results.json). Reproduce: \`npm run bench:showcase\`.
 

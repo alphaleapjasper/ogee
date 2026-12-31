@@ -2,7 +2,7 @@
 
 Twelve famous three.js and Blender works, remade in Ogee and measured. The eight three.js originals run unmodified next to our remakes. For the four Blender subjects we made our own scene and rendered it in both Cycles and Ogee.
 
-Open one: `npx ogee html examples/showcase/voxels.og`. Scenes with a `.js` file next to them (`drive`, `globe`, `crossing`, `pick`, `starship`) export one function: `(await import('./drive.js')).default(scene)`.
+Open one, from a clone of this repository: `node bin/ogee.js html examples/showcase/voxels.og`. Scenes with a `.js` file next to them (`drive`, `globe`, `crossing`, `pick`, `starship`) export one function: `(await import('./drive.js')).default(scene)`.
 
 Median of 3 fresh browser launches, 1280x720, 4-core 2.1 GHz Xeon, **no GPU**, both sides through the same harness with the frame rate uncapped. The originals run unmodified, the official examples bundled and minified so that size is compared fairly. Ogee's automatic resolution scaling is off. A 1-pixel read-back after each frame makes the driver finish its work. Numbers: [results.json](results.json). Reproduce: `npm run bench:showcase`.
 
