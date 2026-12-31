@@ -2,6 +2,16 @@ name: test
 on: [push, pull_request]
 permissions: {contents: read}
 jobs:
+  source:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - name: Formatting
+        run: npx --yes prettier@3.10.3 --check .
+      - name: The committed JavaScript in dist/ comes from src/
+        run: npm i --prefix bench --no-audit --no-fund --no-save esbuild@0.28.2 && node dist.mjs && git diff --exit-code dist
   core:
     runs-on: ubuntu-latest
     strategy: {matrix: {node: [20, 22, 24]}}

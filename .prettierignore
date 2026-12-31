@@ -1,0 +1,11 @@
+dist
+web/out
+bench/out
+bench/.cache
+node_modules
+*.md
+*.html
+*.json
+*.yml
+*.d.ts
+bench/results.json

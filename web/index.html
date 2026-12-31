@@ -90,7 +90,7 @@ footer{background:var(--ink);color:#c9cfdb;padding:0 0 48px;font-size:15px}
 <section id="top"><canvas id="hero" aria-label="A round teal creature that looks toward the pointer"></canvas>
 <div class="in"><h1>A 3D engine that fits in one photo thumbnail</h1>
 <p>Ogee is a new language, compiler and renderer for 3D and motion, written for AI agents. The whole engine is under 50&nbsp;KB gzipped. This creature is <span id="hb" class="num">about 600</span> bytes.</p>
-<div class="row"><a class="btn" href="#show">See the showcase</a><a class="btn alt" href="#race">Race it on this device</a></div>
+<div class="row"><a class="btn" href="#show">See the showcase</a><a class="btn alt" href="https://github.com/alphaleapjasper/ogee">Code on GitHub</a></div>
 <p id="live" class="num" role="status">Starting…</p></div></section>
 
 <section id="show"><div class="in"><h2>Twelve famous scenes, remade</h2>
@@ -113,7 +113,7 @@ footer{background:var(--ink);color:#c9cfdb;padding:0 0 48px;font-size:15px}
 <div class="row" style="margin-bottom:20px"><button id="go">Start the race</button><span id="rs" role="status"></span></div>
 <div class="stage" id="stage"></div></div></section>
 
-<section id="game"><div class="in"><h2>A game, in the same language</h2><p style="margin-top:12px">One button. The scene file is 27 lines, the game logic about 40. Tap, click or press space to jump.</p></div>
+<section id="game"><div class="in"><h2>A game, in the same language</h2><p style="margin-top:12px">One button. The scene file is 26 lines, the rest is plain JavaScript. Tap, click or press space to jump.</p></div>
 <div id="play" tabindex="0" role="application" aria-label="Jumping game. Press space to jump."><canvas id="gc"></canvas><div id="hud" class="num"><span id="sc">0</span><span id="hs"></span></div><div id="tip">Tap to start</div></div></section>
 
 <section id="res"><div class="in"><h2>What we measured without a GPU</h2>
@@ -152,7 +152,7 @@ let hero;try{const r=compile(scenes.hero);$('hb').textContent=r.bin.length;hero=
 $('picks').innerHTML=show.map((e,i)=>`<button class=alt data-i=${i} aria-pressed=false>${esc(e.title)}</button>`).join('')
 const open=async i=>{const id=++job,e=show[i];document.querySelectorAll('#picks button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i))
   $('oi').src=e.img;$('oi').alt=e.title+(e.cycles?', rendered in Blender':', the original');$('on').textContent=e.cycles?'Same scene in Blender, Cycles':'Original, three.js';$('ot').textContent=e.cycles?`${f(e.cycles)} s for one frame`:`${f(e.orig.ms)} ms, ${kb(e.orig.kb)}`;$('gt').textContent=`${f(e.ogee.ms)} ms, ${kb(e.ogee.kb)}`
-  $('sn').innerHTML=`${e.cycles?'After':'Original by'} ${esc(e.by)}. <a href="${esc(e.url)}" target="_blank" rel="noopener">See it</a>. ${esc(e.same)}${e.lacks?' <b>What differs:</b> '+esc(e.lacks):''} The scene is ${e.ogee.lines} lines.${e.hint?' '+esc(e.hint):''}`
+  $('sn').innerHTML=`${e.cycles?'After':'Original by'} ${esc(e.by)}. <a href="${esc(e.url)}" target="_blank" rel="noopener">See it</a>. ${esc(e.same)}${e.lacks?' <b>What differs:</b> '+esc(e.lacks):''} The scene is ${e.ogee.lines} lines${e.ogee.js?`, plus ${e.ogee.js} lines of JavaScript`:''}.${e.hint?' '+esc(e.hint):''}`
   live?.s.stop();live?.cv.remove();live=null;const cv=document.createElement('canvas');cv.setAttribute('aria-label',e.title+' in Ogee');$('gv').append(cv);let s;try{s=await run(cv,e.src,{backend:'auto'});if(id!==job){s.stop();cv.remove();return}live={s,cv};if(e.js)(await import(e.js)).default(s,{demo:1})}catch(x){$('gt').textContent='Could not start: '+x.message}}
 $('picks').onclick=e=>{const i=e.target.dataset?.i;if(i!==undefined)open(+i)};open(0)}
 

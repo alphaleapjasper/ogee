@@ -9,12 +9,12 @@ Median of 3 fresh browser launches, 1280x720, 4-core 2.1 GHz Xeon, **no GPU**, b
 | three.js original | Ogee | Original, per frame | Ogee, per frame | | Original download | Ogee download |
 |---|---|---|---|---|---|---|
 | [The Aviator](https://github.com/yakudoo/TheAviator) | [`flight.og`](flight.og), 56 lines | 39 ms | 15 ms | **2.5× faster** | 163 KB | 51 KB |
-| [Bruno Simon's portfolio (2019)](https://github.com/brunosimon/folio-2019) | [`drive.og`](drive.og), 84 lines | 403 ms | 13 ms | **32× faster** | 3,878 KB | 54 KB |
-| [GitHub globe](https://github.com/janarosmonaliev/github-globe) | [`globe.og`](globe.og), 35 lines | 39 ms | 22 ms | **1.8× faster** | 374 KB | 52 KB |
-| [Crossy Road in three.js](https://github.com/GeekBoySupreme/crossy-road) | [`crossing.og`](crossing.og), 89 lines | 120 ms | 27 ms | **4.4× faster** | 143 KB | 54 KB |
+| [Bruno Simon's portfolio (2019)](https://github.com/brunosimon/folio-2019) | [`drive.og`](drive.og), 49 lines + 274 of JavaScript | 403 ms | 13 ms | **32× faster** | 3,878 KB | 54 KB |
+| [GitHub globe](https://github.com/janarosmonaliev/github-globe) | [`globe.og`](globe.og), 20 lines + 102 of JavaScript | 39 ms | 22 ms | **1.8× faster** | 374 KB | 52 KB |
+| [Crossy Road in three.js](https://github.com/GeekBoySupreme/crossy-road) | [`crossing.og`](crossing.og), 57 lines + 264 of JavaScript | 120 ms | 27 ms | **4.4× faster** | 143 KB | 54 KB |
 | [points / waves](https://github.com/mrdoob/three.js) | [`waves.og`](waves.og), 9 lines | 5.5 ms | 24 ms | 4.4× slower | 124 KB | 50 KB |
 | [instancing / dynamic](https://github.com/mrdoob/three.js) | [`mosaic.og`](mosaic.og), 14 lines | 136 ms | 52 ms | **2.6× faster** | 133 KB | 50 KB |
-| [interactive / cubes](https://github.com/mrdoob/three.js) | [`pick.og`](pick.og), 17 lines | 30 ms | 14 ms | **2.1× faster** | 126 KB | 51 KB |
+| [interactive / cubes](https://github.com/mrdoob/three.js) | [`pick.og`](pick.og), 14 lines + 16 of JavaScript | 30 ms | 14 ms | **2.1× faster** | 126 KB | 51 KB |
 | [geometry / minecraft](https://github.com/mrdoob/three.js) | [`voxels.og`](voxels.og), 21 lines | 65 ms | 28 ms | **2.3× faster** | 134 KB | 51 KB |
 
 | Blender classic | Ogee | Cycles, one frame | Ogee, one frame | Ogee download |
@@ -22,7 +22,7 @@ Median of 3 fresh browser launches, 1280x720, 4-core 2.1 GHz Xeon, **no GPU**, b
 | [The Donut](https://www.blenderguru.com/tutorials/blender-donut-v5-tutorial) | [`donut.og`](donut.og), 43 lines | 32 s | 23 ms | 51 KB |
 | [Loop of rings](https://github.com/CGArtPython/blender_plus_python) | [`rings.og`](rings.og), 20 lines | 27 s | 39 ms | 50 KB |
 | [Phyllotaxis flower](https://github.com/njanakiev/blender-scripting) | [`bloom.og`](bloom.og), 16 lines | 30 s | 33 ms | 50 KB |
-| [Spaceship Generator](https://github.com/a1studmuffin/SpaceshipGenerator) | [`starship.og`](starship.og), 48 lines | 14 s | 19 ms | 51 KB |
+| [Spaceship Generator](https://github.com/a1studmuffin/SpaceshipGenerator) | [`starship.og`](starship.og), 47 lines + 4 of JavaScript | 14 s | 19 ms | 51 KB |
 
 ## Read this before quoting the numbers
 
@@ -55,9 +55,9 @@ By Karim Maaloul, Codrops, 2016. [Page](https://tympanus.net/codrops/2016/04/26/
 By Bruno Simon, 2019. [Page](https://bruno-simon.com), [source](https://github.com/brunosimon/folio-2019). Licence: MIT. Awwwards Site of the Month, November 2019.
 
 - **Both:** Drive a toy car around an orange world, knock over bricks, pins and a ball.
-- **Ogee adds:** Drives towards your finger. Physics is 35 lines in `drive.js`.
+- **Ogee adds:** Drives towards your finger. Driving, collisions and physics are in `drive.js`, with no library.
 - **Ogee lacks, or differs:** The original is a whole site: a full physics engine, sound, project pages and baked lighting.
-- **Measured:** 403 ms per frame and 3,878 KB in 175 requests → 13 ms and 54 KB in 5. First picture after 751 → 127 ms. Scene: 84 lines, 1,694 bytes compiled.
+- **Measured:** 403 ms per frame and 3,878 KB in 175 requests → 13 ms and 54 KB in 5. First picture after 751 → 127 ms. Scene: 49 lines + 274 of JavaScript, 1,694 bytes compiled.
 
 ## GitHub globe
 
@@ -70,7 +70,7 @@ By Zhanarbek Osmonaliev, an open-source remake of the globe on GitHub's home pag
 - **Both:** Dotted land, glowing rim, arcs between cities, drag to spin.
 - **Ogee adds:** Arcs are live data: call `connect(from, to)`.
 - **Ogee lacks, or differs:** The original also labels cities with 3D text.
-- **Measured:** 39 ms per frame and 374 KB in 2 requests → 22 ms and 52 KB in 5. First picture after 993 → 115 ms. Scene: 35 lines, 701 bytes compiled.
+- **Measured:** 39 ms per frame and 374 KB in 2 requests → 22 ms and 52 KB in 5. First picture after 993 → 115 ms. Scene: 20 lines + 102 of JavaScript, 701 bytes compiled.
 
 ## Crossy Road in three.js
 
@@ -83,7 +83,7 @@ By Shuvam Manna, 2020. [Page](https://github.com/GeekBoySupreme/crossy-road), [s
 - **Both:** Endless hop-across-the-road game with cars, trees and a score.
 - **Ogee adds:** Rivers with moving logs, railways with express trains, coins, and an autopilot that plays when nobody does.
 - **Ogee lacks, or differs:** The score is in `scene.game`; the page has to draw it.
-- **Measured:** 120 ms per frame and 143 KB in 4 requests → 27 ms and 54 KB in 5. First picture after 774 → 196 ms. Scene: 89 lines, 1,625 bytes compiled.
+- **Measured:** 120 ms per frame and 143 KB in 4 requests → 27 ms and 54 KB in 5. First picture after 774 → 196 ms. Scene: 57 lines + 264 of JavaScript, 1,625 bytes compiled.
 
 ## points / waves
 
@@ -120,7 +120,7 @@ By three.js examples. [Page](https://threejs.org/examples/#webgl_interactive_cub
 
 - **Both:** 2,000 random boxes, the one under the pointer lights up.
 - **Ogee adds:** Rounded, lit, slowly turning. Picking is one call: `s.pick(x, y)`.
-- **Measured:** 30 ms per frame and 126 KB in 3 requests → 14 ms and 51 KB in 5. First picture after 193 → 108 ms. Scene: 17 lines, 572 bytes compiled.
+- **Measured:** 30 ms per frame and 126 KB in 3 requests → 14 ms and 51 KB in 5. First picture after 193 → 108 ms. Scene: 14 lines + 16 of JavaScript, 572 bytes compiled.
 
 ## geometry / minecraft
 
@@ -184,7 +184,7 @@ After Michael Davies. [Page](https://github.com/a1studmuffin/SpaceshipGenerator)
 - **Both:** A new ship for every seed, built from boxes, panels and engines.
 - **Ogee adds:** A new ship on every tap, at once.
 - **Ogee lacks, or differs:** The original makes far more detailed hulls and uses textures. Ours is a simpler toy.
-- **Measured:** 14 s for one frame in Cycles → 19 ms per frame, live. Download 51 KB, first picture after 110 ms. Scene: 48 lines, 2,647 bytes compiled.
+- **Measured:** 14 s for one frame in Cycles → 19 ms per frame, live. Download 51 KB, first picture after 110 ms. Scene: 47 lines + 4 of JavaScript, 2,647 bytes compiled.
 
 ## Credits
 

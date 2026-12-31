@@ -1,1 +1,1 @@
-{"name":"ogee-bench","private":true,"type":"module","description":"Opponents live here, never in the library.","dependencies":{"three":"0.188.0","esbuild":"*","lighthouse":"*","gpt-tokenizer":"*"}}
+{"name":"ogee-bench","private":true,"type":"module","description":"Opponents live here, never in the library.","dependencies":{"three":"0.188.0","esbuild":"0.28.2","lighthouse":"13.9.1","gpt-tokenizer":"4.1.2"}}

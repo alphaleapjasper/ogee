@@ -1,0 +1,8 @@
+* text=auto eol=lf
+dist/** linguist-generated
+bench/results.json linguist-generated
+examples/showcase/results.json linguist-generated
+bench/scenes/suzanne.json linguist-vendored
+bench/** linguist-documentation
+*.wasm binary
+*.webp binary

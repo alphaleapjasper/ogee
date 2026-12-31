@@ -18,7 +18,8 @@
    "first": 141,
    "runs": 3,
    "scene": 1886,
-   "lines": 56
+   "lines": 56,
+   "js": 0
   }
  },
  {
@@ -40,7 +41,8 @@
    "first": 127,
    "runs": 3,
    "scene": 1694,
-   "lines": 84
+   "lines": 49,
+   "js": 274
   }
  },
  {
@@ -62,7 +64,8 @@
    "first": 115,
    "runs": 3,
    "scene": 701,
-   "lines": 35
+   "lines": 20,
+   "js": 102
   }
  },
  {
@@ -84,7 +87,8 @@
    "first": 196,
    "runs": 3,
    "scene": 1625,
-   "lines": 89
+   "lines": 57,
+   "js": 264
   }
  },
  {
@@ -106,7 +110,8 @@
    "first": 149,
    "runs": 3,
    "scene": 536,
-   "lines": 9
+   "lines": 9,
+   "js": 0
   }
  },
  {
@@ -128,7 +133,8 @@
    "first": 238,
    "runs": 3,
    "scene": 546,
-   "lines": 14
+   "lines": 14,
+   "js": 0
   }
  },
  {
@@ -150,7 +156,8 @@
    "first": 108,
    "runs": 3,
    "scene": 572,
-   "lines": 17
+   "lines": 14,
+   "js": 16
   }
  },
  {
@@ -172,7 +179,8 @@
    "first": 201,
    "runs": 3,
    "scene": 1370,
-   "lines": 21
+   "lines": 21,
+   "js": 0
   }
  },
  {
@@ -192,7 +200,8 @@
    "first": 283,
    "runs": 3,
    "scene": 1262,
-   "lines": 43
+   "lines": 43,
+   "js": 0
   }
  },
  {
@@ -212,7 +221,8 @@
    "first": 162,
    "runs": 3,
    "scene": 742,
-   "lines": 20
+   "lines": 20,
+   "js": 0
   }
  },
  {
@@ -232,7 +242,8 @@
    "first": 165,
    "runs": 3,
    "scene": 617,
-   "lines": 16
+   "lines": 16,
+   "js": 0
   }
  },
  {
@@ -252,7 +263,8 @@
    "first": 110,
    "runs": 3,
    "scene": 2647,
-   "lines": 48
+   "lines": 47,
+   "js": 4
   }
  }
 ]

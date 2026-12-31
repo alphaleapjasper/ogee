@@ -1,0 +1,24 @@
+name: Device report
+description: How does Ogee run on your phone, tablet or computer? Good results help too.
+labels: [device]
+body:
+  - type: input
+    id: device
+    attributes: {label: Device and system, placeholder: 'Pixel 7a, Android 15'}
+    validations: {required: true}
+  - type: input
+    id: browser
+    attributes: {label: Browser and version, placeholder: 'Chrome 143'}
+    validations: {required: true}
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened
+      description: Which scenes, was it smooth, did it look right, did the device get warm? Race numbers from the demo site are ideal.
+    validations: {required: true}
+  - type: textarea
+    id: stats
+    attributes:
+      label: Numbers, if you can
+      description: '`scene.backend`, `scene.cores` and `scene.stats` from the console'
+      render: text

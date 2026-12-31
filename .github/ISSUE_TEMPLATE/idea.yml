@@ -1,0 +1,11 @@
+name: Idea
+description: A scene you could not make, or could only make with trouble
+labels: [idea]
+body:
+  - type: textarea
+    id: goal
+    attributes: {label: What you wanted to make, description: 'The picture or behaviour, not the feature. A link or sketch helps.'}
+    validations: {required: true}
+  - type: textarea
+    id: tried
+    attributes: {label: The closest you got, render: text}

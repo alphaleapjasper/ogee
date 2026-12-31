@@ -22,7 +22,8 @@ Safety
 
 Added
 - 12 showcase scenes in `examples/showcase`, measured against the originals.
-- TypeScript definitions, CI workflow.
+- TypeScript definitions, CI, contributor and security guides.
+- Source is formatted with prettier and clang-format. The built files are identical to before.
 
 Breaking: the binary format is version 2. Rebuild `.ogb` files.
 

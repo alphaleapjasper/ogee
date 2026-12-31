@@ -1,6 +1,12 @@
 # Ogee
 
-A language, compiler and renderer for 3D and motion in the browser, written for AI agents. No dependencies.
+[![test](https://github.com/alphaleapjasper/ogee/actions/workflows/test.yml/badge.svg)](https://github.com/alphaleapjasper/ogee/actions/workflows/test.yml) [![licence: MIT](https://img.shields.io/badge/licence-MIT-14213d)](LICENSE) ![size: under 50 KB gzipped](https://img.shields.io/badge/engine-under%2050%20KB%20gzipped-f8961e) ![dependencies: none](https://img.shields.io/badge/dependencies-none-2ec4b6)
+
+**A language, compiler and renderer for 3D, motion and games in the browser, made for AI agents to write.** One page of syntax, scenes of about a kilobyte, an engine under 50 KB. It draws well without a GPU, sleeps when nothing moves, and has no dependencies.
+
+![Twelve scenes running in Ogee: a toy car, a block world, a donut, a plane, a spaceship, a globe, a road-crossing game, a flower, waves, metal rings, a mosaic and floating cubes](docs/hero.webp)
+
+A complete animated scene, with lighting, shadows and 24 instances, in five lines. It compiles to 185 bytes:
 
 ```
 cam 0 2 7 at 0 .8 0
@@ -10,24 +16,37 @@ ball: sph .5 red pos 0 .5+abs(sin(t*3)) 0
 box .2 #28f n 24 bev .03 pos ring(2)+vec(0,.3,0) rot 0 t*40+i*15 0
 ```
 
-That is a complete animated scene with lighting, shadows and 24 instances. It compiles to about 200 bytes.
-
-**Agents: read [SPEC.md](SPEC.md) (1.8k tokens, the whole language), then use the CLI.**
+## Start
 
 ```
 npm i github:alphaleapjasper/ogee           # not on npm yet, so install from here
+```
+
+```html
+<canvas id="c" style="width:100%;height:400px"></canvas>
+<script type="module">
+  import { ogee } from 'ogee' // without a bundler: './node_modules/ogee/dist/ogee.js'
+  const scene = await ogee(document.getElementById('c'), 'scene.ogb') // built with: npx --no ogee build scene.og
+</script>
+```
+
+**With an agent.** Give it [SPEC.md](SPEC.md) (1.8k tokens, the whole language) and these commands. It can check its work as text, without looking at a picture:
+
+```
 npx --no ogee probe scene.og -t 0,1 --map   # errors with fixes, or what is on screen as JSON
 npx --no ogee shot  scene.og -t 0,1,2       # PNG contact sheet, no browser needed
 npx --no ogee html  scene.og                # one self-contained file, about 80 KB
-npx --no ogee mcp                           # the same tools over MCP
 ```
 
-```js
-import {ogee, supported} from 'ogee'
-const s = await ogee(canvas, 'scene.ogb')
+**Over MCP**, for any client that takes a server list:
+
+```json
+{ "mcpServers": { "ogee": { "command": "npx", "args": ["-y", "github:alphaleapjasper/ogee", "mcp"] } } }
 ```
 
-[Changes](CHANGELOG.md). [Contributing](AGENTS.md).
+[Language](SPEC.md) · [Showcase](examples/showcase/README.md) · [Changes](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
+
+> **Help wanted: phones.** Ogee has only been tested on software renderers so far. If you try it on a real device, please file a [device report](https://github.com/alphaleapjasper/ogee/issues/new?template=device.yml).
 
 ## Showcase
 
@@ -75,12 +94,12 @@ All twelve pairs, with credits and what differs: **[examples/showcase](examples/
 | three.js original | Ogee | Original, per frame | Ogee, per frame | | Original download | Ogee download |
 |---|---|---|---|---|---|---|
 | [The Aviator](https://github.com/yakudoo/TheAviator) | [`flight.og`](examples/showcase/flight.og), 56 lines | 39 ms | 15 ms | **2.5× faster** | 163 KB | 51 KB |
-| [Bruno Simon's portfolio (2019)](https://github.com/brunosimon/folio-2019) | [`drive.og`](examples/showcase/drive.og), 84 lines | 403 ms | 13 ms | **32× faster** | 3,878 KB | 54 KB |
-| [GitHub globe](https://github.com/janarosmonaliev/github-globe) | [`globe.og`](examples/showcase/globe.og), 35 lines | 39 ms | 22 ms | **1.8× faster** | 374 KB | 52 KB |
-| [Crossy Road in three.js](https://github.com/GeekBoySupreme/crossy-road) | [`crossing.og`](examples/showcase/crossing.og), 89 lines | 120 ms | 27 ms | **4.4× faster** | 143 KB | 54 KB |
+| [Bruno Simon's portfolio (2019)](https://github.com/brunosimon/folio-2019) | [`drive.og`](examples/showcase/drive.og), 49 lines + 274 of JavaScript | 403 ms | 13 ms | **32× faster** | 3,878 KB | 54 KB |
+| [GitHub globe](https://github.com/janarosmonaliev/github-globe) | [`globe.og`](examples/showcase/globe.og), 20 lines + 102 of JavaScript | 39 ms | 22 ms | **1.8× faster** | 374 KB | 52 KB |
+| [Crossy Road in three.js](https://github.com/GeekBoySupreme/crossy-road) | [`crossing.og`](examples/showcase/crossing.og), 57 lines + 264 of JavaScript | 120 ms | 27 ms | **4.4× faster** | 143 KB | 54 KB |
 | [points / waves](https://github.com/mrdoob/three.js) | [`waves.og`](examples/showcase/waves.og), 9 lines | 5.5 ms | 24 ms | 4.4× slower | 124 KB | 50 KB |
 | [instancing / dynamic](https://github.com/mrdoob/three.js) | [`mosaic.og`](examples/showcase/mosaic.og), 14 lines | 136 ms | 52 ms | **2.6× faster** | 133 KB | 50 KB |
-| [interactive / cubes](https://github.com/mrdoob/three.js) | [`pick.og`](examples/showcase/pick.og), 17 lines | 30 ms | 14 ms | **2.1× faster** | 126 KB | 51 KB |
+| [interactive / cubes](https://github.com/mrdoob/three.js) | [`pick.og`](examples/showcase/pick.og), 14 lines + 16 of JavaScript | 30 ms | 14 ms | **2.1× faster** | 126 KB | 51 KB |
 | [geometry / minecraft](https://github.com/mrdoob/three.js) | [`voxels.og`](examples/showcase/voxels.og), 21 lines | 65 ms | 28 ms | **2.3× faster** | 134 KB | 51 KB |
 
 | Blender classic | Ogee | Cycles, one frame | Ogee, one frame | Ogee download |
@@ -88,7 +107,7 @@ All twelve pairs, with credits and what differs: **[examples/showcase](examples/
 | [The Donut](https://www.blenderguru.com/tutorials/blender-donut-v5-tutorial) | [`donut.og`](examples/showcase/donut.og), 43 lines | 32 s | 23 ms | 51 KB |
 | [Loop of rings](https://github.com/CGArtPython/blender_plus_python) | [`rings.og`](examples/showcase/rings.og), 20 lines | 27 s | 39 ms | 50 KB |
 | [Phyllotaxis flower](https://github.com/njanakiev/blender-scripting) | [`bloom.og`](examples/showcase/bloom.og), 16 lines | 30 s | 33 ms | 50 KB |
-| [Spaceship Generator](https://github.com/a1studmuffin/SpaceshipGenerator) | [`starship.og`](examples/showcase/starship.og), 48 lines | 14 s | 19 ms | 51 KB |
+| [Spaceship Generator](https://github.com/a1studmuffin/SpaceshipGenerator) | [`starship.og`](examples/showcase/starship.og), 47 lines + 4 of JavaScript | 14 s | 19 ms | 51 KB |
 
 Median of 3 fresh browser launches, 1280x720, 4-core 2.1 GHz Xeon, **no GPU**, both sides through the same harness with the frame rate uncapped. The originals run unmodified, the official examples bundled and minified so that size is compared fairly. Ogee's automatic resolution scaling is off.
 
