@@ -20,7 +20,7 @@ jobs:
       - name: GitHub release
         run: |
           awk -v v="## ${GITHUB_REF_NAME#v}" '$0==v{p=1;next} /^## /{p=0} p' CHANGELOG.md > notes.md
-          gh release create "$GITHUB_REF_NAME" ogee-*.tgz --title "Ogee ${GITHUB_REF_NAME#v}" --notes-file notes.md
+          gh release create "$GITHUB_REF_NAME" ogee3d-*.tgz --title "Ogee ${GITHUB_REF_NAME#v}" --notes-file notes.md
       - name: npm
         if: env.NPM_TOKEN != ''
         run: npm publish --provenance --access public

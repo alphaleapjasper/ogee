@@ -1,5 +1,5 @@
 {
-  "name": "ogee",
+  "name": "ogee3d",
   "version": "0.2.0",
   "description": "A language, compiler and renderer for 3D, motion and games in the browser, written for AI agents. About 50 KB gzipped, runs with or without a GPU.",
   "type": "module",
@@ -7,7 +7,7 @@
   "repository": {"type": "git", "url": "git+https://github.com/alphaleapjasper/ogee.git"},
   "homepage": "https://github.com/alphaleapjasper/ogee#readme",
   "bugs": "https://github.com/alphaleapjasper/ogee/issues",
-  "bin": {"ogee": "bin/ogee.js"},
+  "bin": {"ogee": "bin/ogee.js", "ogee3d": "bin/ogee.js"},
   "types": "./types/ogee.d.ts",
   "exports": {
     ".": {"types": "./types/ogee.d.ts", "default": "./dist/ogee.js"},

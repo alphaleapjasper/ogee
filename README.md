@@ -19,29 +19,29 @@ box .2 #28f n 24 bev .03 pos ring(2)+vec(0,.3,0) rot 0 t*40+i*15 0
 ## Start
 
 ```
-npm i github:alphaleapjasper/ogee           # not on npm yet, so install from here
+npm i ogee3d
 ```
 
 ```html
 <canvas id="c" style="width:100%;height:400px"></canvas>
 <script type="module">
-  import { ogee } from 'ogee' // without a bundler: './node_modules/ogee/dist/ogee.js'
-  const scene = await ogee(document.getElementById('c'), 'scene.ogb') // built with: npx --no ogee build scene.og
+  import { ogee } from 'ogee3d' // without a bundler: './node_modules/ogee3d/dist/ogee.js'
+  const scene = await ogee(document.getElementById('c'), 'scene.ogb') // built with: npx ogee3d build scene.og
 </script>
 ```
 
 **With an agent.** Give it [SPEC.md](SPEC.md) (1.8k tokens, the whole language) and these commands. It can check its work as text, without looking at a picture:
 
 ```
-npx --no ogee probe scene.og -t 0,1 --map   # errors with fixes, or what is on screen as JSON
-npx --no ogee shot  scene.og -t 0,1,2       # PNG contact sheet, no browser needed
-npx --no ogee html  scene.og                # one self-contained file, about 80 KB
+npx ogee3d probe scene.og -t 0,1 --map   # errors with fixes, or what is on screen as JSON
+npx ogee3d shot  scene.og -t 0,1,2       # PNG contact sheet, no browser needed
+npx ogee3d html  scene.og                # one self-contained file, about 80 KB
 ```
 
 **Over MCP**, for any client that takes a server list:
 
 ```json
-{ "mcpServers": { "ogee": { "command": "npx", "args": ["-y", "github:alphaleapjasper/ogee", "mcp"] } } }
+{ "mcpServers": { "ogee": { "command": "npx", "args": ["-y", "ogee3d", "mcp"] } } }
 ```
 
 [Language](SPEC.md) · [Showcase](examples/showcase/README.md) · [Changes](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)

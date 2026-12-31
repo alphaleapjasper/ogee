@@ -51,7 +51,7 @@ ball: sph .5 red pos 0 .5+abs(sin(t*3)) 0
 box .2 #28f n 24 bev .03 pos ring(2)+vec(0,.3,0) rot 0 t*40+i*15 0 scl .6+.4*osc(t+i/n)
 
 ## Run
-import {ogee} from 'ogee'; const s = await ogee(canvas, 'scene.ogb' | bytes | source)
+import {ogee} from 'ogee3d'; const s = await ogee(canvas, 'scene.ogb' | bytes | source)
 s.set('name',v)  s.pick(x,y) -> {name,node,i}|null (css px)  s.on=(t,dt)=>{}  s.pause() s.play() s.stop()  s.signal (aborted by stop: use it for your listeners)  s.draw(t)  s.stats  s.hide('label')
 s.host('label') -> {n,x,y,z,rx,ry,rz,sx,sy,sz} Float32Arrays; write them inside s.on. The handle can be kept
 Options: worker true (render off the main thread; pick and stats return promises, no on/host), cores 4 (software renderer), backend 'auto'|'cpu'|'gpu', fps 60, dpr, width/height, manual (you call draw), reduced, still
@@ -60,6 +60,7 @@ Errors carry e.code: fetch, unsupported (no WASM SIMD; test first with supported
 Limits, each a compile error: 64 materials, 8 lamps, 4 discs, 64 vars, 64 blob parts, 4,000 operations per expression.
 
 ## Agent loop
+The npm package is ogee3d. Not installed: npx ogee3d probe f.og ...
 ogee probe f.og -t 0,1 --map   -> errors with fixes, or what is visible, where, how big, plus warnings. No image needed.
 ogee shot f.og -t 0,.5,1,1.5   -> one contact-sheet PNG to judge motion
 ogee html f.og | ogee build f.og | ogee video f.og -d 4

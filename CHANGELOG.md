@@ -2,6 +2,8 @@
 
 ## 0.2.0
 
+The npm package is called `ogee3d`. The language, the command and the import `{ ogee }` keep their name.
+
 Rendering
 - The software renderer draws on several cores when one is not enough. Helpers are plain workers without shared memory, so no special HTTP headers are needed. Output is identical to one core. Option `cores`, reading `scene.cores`.
 - Faster rasteriser for small triangles, tighter depth rejection, shadow casters culled when their shadow cannot reach the picture.
